@@ -27,3 +27,19 @@ AI Fluency combina habilidades práticas, conhecimento, percepção e valores pa
 
 - Nenhum modo é intrinsecamente superior; frequentemente um mesmo projeto usa **todos os três**.
 - A IA deixa de ser apenas uma ferramenta estática para atuar como **ferramenta, meio, parceiro ou cocriador**.
+
+## Mapa Conceitual da Aula
+```mermaid
+flowchart TD
+    AF["AI Fluency"] --> M1["Automation<br/>IA executa tarefa definida"]
+    AF --> M2["Augmentation<br/>Parceria iterativa humano + IA"]
+    AF --> M3["Agency<br/>Humano como diretor, IA autônoma"]
+    M1 --> P["Mesmo projeto pode combinar os 3 modos"]
+    M2 --> P
+    M3 --> P
+```
+
+## Conexões Obsidian
+- Anterior: [[01-Introduction-to-AI-Fluency]]
+- Próxima: [[03-The-4D-Framework]]
+- Relacionadas: [[06-A-Closer-Look-at-Delegation]], [[00-MAPA-AI-Fluency]]
