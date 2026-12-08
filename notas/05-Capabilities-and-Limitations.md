@@ -31,3 +31,18 @@ Entender forças e limites de um LLM é como conhecer um novo colega de equipe p
 ### Complementaridade Humano + IA
 - **Humanos trazem:** pensamento crítico, julgamento, criatividade intencional e supervisão ética.
 - **IA oferece:** velocidade, escala, reconhecimento de padrões e processamento massivo de texto.
+
+## Mapa Conceitual da Aula
+```mermaid
+flowchart TD
+    LLM["Capacidades vs. Limites de LLMs"] --> CAP["Forças: Versatilidade · Memória de Sessão · Tools"]
+    LLM --> LIM["Limites: Cutoff · Alucinação · Contexto FIFO · Não-determinismo"]
+    LIM --> MIT["Mitigação: RAG · Web Search · Extended Thinking · Temperature"]
+    CAP --> COMP["Humano (Julgamento/Ética) + IA (Escala/Velocidade)"]
+    MIT --> COMP
+```
+
+## Conexões Obsidian
+- Anterior: [[04-Generative-AI-Fundamentals]]
+- Próxima: [[06-A-Closer-Look-at-Delegation]]
+- Relacionadas: [[10-A-Closer-Look-at-Discernment]], [[12-A-Closer-Look-at-Diligence]]
