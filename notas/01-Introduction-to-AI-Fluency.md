@@ -9,6 +9,9 @@ tags: [ai-fluency, claude-academy, fundamentos, 4d-framework]
 
 # 01 — Introduction to AI Fluency
 
+> **Vídeo da aula (YouTube):** https://youtu.be/JpGtOfSgR-c  
+> **Duração:** 15 min (vídeo de 4 min + leitura/exercício) · **Módulo:** Introduction to AI Fluency
+
 ## Objetivos da Aula
 - Compreender o propósito e a estrutura do curso **AI Fluency: Framework & Foundations**.
 - Reconhecer a importância da fluência em IA no cenário atual.
@@ -41,6 +44,21 @@ flowchart LR
     C --> D3["Discernment"]
     C --> D4["Diligence"]
 ```
+
+## Questões Simuladas (Baseadas na Transcrição)
+
+1. **Qual é a definição central de AI Fluency apresentada na introdução do curso?**
+   - A) Memorizar os melhores prompts para cada modelo de IA.
+   - B) Interagir com sistemas de IA de forma efetiva, eficiente, ética e segura.
+   - C) Programar redes neurais e arquiteturas Transformer do zero.
+   - D) Automatizar 100% das tarefas humanas com agentes autônomos.
+   > **Resposta:** **B**. AI Fluency significa colaborar com IA de forma *effective, efficient, ethical, and safe*, usando competências duradouras além de truques táticos passageiros.
+
+2. **Por que o curso prioriza competências fundamentais em vez de apenas dicas pontuais de prompt?**
+   - A) Porque modelos e interfaces mudam rápido, tornando truques táticos obsoletos, enquanto os 4Ds permanecem relevantes.
+   - B) Porque prompts não influenciam a resposta de um LLM.
+   - C) Porque apenas engenheiros de ML podem escrever prompts avançados.
+   > **Resposta:** **A**. O objetivo é construir uma base conceitual estável que continue válida conforme a tecnologia evolui.
 
 ## Conexões Obsidian
 - Anterior: [[00-MAPA-AI-Fluency]]
