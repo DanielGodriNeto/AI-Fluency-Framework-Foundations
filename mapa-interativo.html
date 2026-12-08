@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa Interativo — AI Fluency: Framework and Foundations (Claude Academy)</title>
+  <style>
+    :root {
+      --paper: #0d1117; --ink: #e6edf3; --mute: #8b949e; --line: #30363d; --card: #161b22;
+      --acc: #f59e0b; --teal: #38bdf8; --emerald: #10b981; --violet: #a78bfa;
+      --ok-bg: rgba(16,185,129,0.14); --bad-bg: rgba(248,81,73,0.14);
+      --font-mono: "Cascadia Code", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 30px 20px 72px; }
+    h1, h2, h3 { font-family: var(--font-mono); margin: 0 0 8px; letter-spacing: -0.02em; }
+    .eyebrow { font: 700 0.76rem var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--acc); margin-bottom: 6px; }
+    .lead { color: var(--mute); max-width: 82ch; margin: 0 0 18px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 22px; }
+    .tab { border: 1px solid var(--line); background: var(--card); color: var(--mute); padding: 8px 16px; border-radius: 6px; font: 600 0.85rem var(--font-mono); cursor: pointer; transition: 0.15s; }
+    .tab.active { background: rgba(245,158,11,0.14); color: var(--acc); border-color: var(--acc); }
+    .view { display: none; }
+    .view.active { display: block; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; margin-bottom: 18px; }
+    .graph-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: start; }
+    .lab-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 900px) { .graph-grid, .lab-grid { grid-template-columns: 1fr; } }
+    svg.graph {
+      width: 100%; height: 490px; background-color: #0d1117;
+      background-image: linear-gradient(to right, rgba(48,54,61,0.32) 1px, transparent 1px), linear-gradient(to bottom, rgba(48,54,61,0.32) 1px, transparent 1px);
+      background-size: 22px 22px; border: 1px solid var(--line); border-radius: 8px;
+    }
+    .node { cursor: pointer; outline: none; }
+    .node rect { fill: #161b22; stroke: #30363d; stroke-width: 1.6; rx: 6; transition: fill 0.15s, stroke 0.15s; }
+    .node.teal rect { stroke: var(--teal); }
+    .node.acc rect { stroke: var(--acc); }
+    .node.vio rect { stroke: var(--violet); }
+    .node.done rect { stroke: var(--emerald); }
+    .node:hover rect { stroke: var(--acc); }
+    .node.active rect { fill: rgba(245,158,11,0.18); stroke: var(--acc); }
+    .node.teal.active rect { fill: rgba(56,189,248,0.18); stroke: var(--teal); }
+    .node.vio.active rect { fill: rgba(167,139,250,0.18); stroke: var(--violet); }
+    .node text { font: 600 11px var(--font-mono); fill: var(--ink); pointer-events: none; }
+    .node.active text { fill: #ffffff; }
+    .edge { stroke: #484f58; stroke-width: 1.4; fill: none; }
+    .pill { display: inline-block; font: 700 0.74rem var(--font-mono); padding: 3px 9px; border-radius: 4px; background: #21262d; color: var(--ink); margin: 2px 4px 2px 0; }
+    .pill.teal { background: rgba(56,189,248,0.14); color: var(--teal); }
+    .pill.acc { background: rgba(245,158,11,0.15); color: var(--acc); }
+    .pill.ok { background: var(--ok-bg); color: #34d399; }
+    .btn-sm { border: 1px solid var(--line); background: #21262d; color: var(--ink); padding: 6px 12px; border-radius: 6px; font: 600 0.8rem var(--font-mono); cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn-sm:hover { border-color: var(--acc); }
+    .btn-sm.active { background: rgba(245,158,11,0.16); color: var(--acc); border-color: var(--acc); }
+    .btn-sm.ok { background: #10b981; border-color: #10b981; color: #09090b; }
+    .q-card { border-bottom: 1px solid var(--line); padding: 14px 0; }
+    .opt { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; background: #0d1117; color: var(--ink); cursor: pointer; font: inherit; }
+    .opt:hover { border-color: var(--acc); }
+    .opt.correct { background: var(--ok-bg); border-color: #10b981; font-weight: 600; color: #6ee7b7; }
+    .opt.wrong { background: var(--bad-bg); border-color: #f85149; color: #fca5a5; }
+    .rationale { margin-top: 8px; font-size: 0.88rem; color: var(--mute); display: none; }
+    .rationale.show { display: block; }
+    select, textarea, input[type="text"] { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: #0d1117; color: var(--ink); font: inherit; margin: 4px 0 10px; }
+    textarea { min-height: 76px; resize: vertical; font-family: var(--font-mono); font-size: 0.85rem; }
+    .chk-row { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(48,54,61,0.5); font-size: 0.9rem; }
+    .chk-row input { margin-top: 4px; accent-color: var(--acc); }
+    .status-bar { padding: 10px 14px; border-radius: 6px; font: 600 0.86rem var(--font-mono); background: var(--ok-bg); color: #34d399; border: 1px solid rgba(16,185,129,0.35); margin-top: 10px; }
+    .status-bar.warn { background: rgba(245,158,11,0.14); color: var(--acc); border-color: rgba(245,158,11,0.35); }
+    pre.out { background: #0d1117; border: 1px solid var(--line); border-radius: 6px; padding: 12px; font: 0.8rem/1.45 var(--font-mono); white-space: pre-wrap; color: #cbd5e1; max-height: 320px; overflow-y: auto; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Claude Academy · Anthropic · 13 Aulas + Quiz Oficial (100% Concluído)</div>
+  <h1>AI Fluency: Framework &amp; Foundations — Blueprint Mono</h1>
+  <div style="background:#21262d;border-radius:99px;height:10px;max-width:440px;margin:8px 0 12px;overflow:hidden;"><div id="prog-bar" style="background:#10b981;width:100%;height:100%;transition:0.25s;"></div></div>
+  <p class="lead">Grafo interativo das 13 aulas com links diretos para os <b>11 vídeos do YouTube</b>, laboratório prático <b>4D Prompt Lab &amp; Diligence Statement</b>, e simulado de <b>25 questões</b> (10 oficiais + 15 simuladas) com <b>Prova Cronometrada (8 min)</b>.</p>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="grafo">1. Grafo do Curso &amp; Vídeos (13 aulas)</button>
+    <button class="tab" data-tab="lab">2. 4D Prompt Lab &amp; Auditoria</button>
+    <button class="tab" data-tab="quiz">3. Quiz Oficial &amp; Simulado (25 questões)</button>
+  </div>
+
+  <!-- TAB 1: GRAFO GLOBAL -->
+  <section id="grafo" class="view active">
+    <div class="graph-grid">
+      <svg class="graph" viewBox="0 0 700 490">
+        <!-- Edges -->
+        <path class="edge" d="M135,56 L135,88" />
+        <path class="edge" d="M135,132 L135,164" />
+        <path class="edge" d="M225,186 L300,108" />
+        <path class="edge" d="M225,186 L300,186" />
+        <path class="edge" stroke-dasharray="5,4" d="M135,208 L135,260" />
+        <path class="edge" d="M135,304 L135,336" />
+        <path class="edge" d="M225,186 L490,72" />
+        <path class="edge" d="M225,186 L490,152" />
+        <path class="edge" d="M225,186 L490,264" />
+        <path class="edge" d="M225,186 L490,378" />
+        <path class="edge" d="M580,102 L580,126" />
+        <path class="edge" d="M580,192 L580,214" />
+        <path class="edge" stroke-dasharray="4,3" d="M580,214 C670,214 670,308 580,308" />
+        <path class="edge" d="M580,308 L580,334" />
+        <path class="edge" d="M580,400 L580,432" />
+
+        <!-- Fundamentos -->
+        <g class="node active" role="button" tabindex="0" data-id="l01" transform="translate(35,14)"><rect width="200" height="42"/><text x="100" y="20" text-anchor="middle">01. Intro to AI Fluency</text><text x="100" y="34" text-anchor="middle" fill="#8b949e">Efetiva·Eficiente·Ética·Segura</text></g>
+        <g class="node" role="button" tabindex="0" data-id="l02" transform="translate(35,88)"><rect width="200" height="44"/><text x="100" y="20" text-anchor="middle">02. Why AI Fluency?</text><text x="100" y="35" text-anchor="middle">Automation·Augmentation·Agency</text></g>
+        <g class="node acc" role="button" tabindex="0" data-id="l03" transform="translate(35,164)"><rect width="200" height="44"/><text x="100" y="20" text-anchor="middle">03. The 4D Framework</text><text x="100" y="35" text-anchor="middle">Delegation·Desc·Disc·Dilig</text></g>
+
+        <!-- Deep Dive 1 -->
+        <g class="node teal" role="button" tabindex="0" data-id="l04" transform="translate(35,260)"><rect width="200" height="44"/><text x="100" y="20" text-anchor="middle">04. GenAI Fundamentals</text><text x="100" y="35" text-anchor="middle">Transformers·Scaling·Context</text></g>
+        <g class="node teal" role="button" tabindex="0" data-id="l05" transform="translate(35,336)"><rect width="200" height="44"/><text x="100" y="20" text-anchor="middle">05. Capabilities &amp; Limits</text><text x="100" y="35" text-anchor="middle">Cutoff·Hallucination·RAG</text></g>
+        <g class="node vio" role="button" tabindex="0" data-id="l14" transform="translate(35,420)"><rect width="200" height="46"/><text x="100" y="21" text-anchor="middle">14. Course Quiz Oficial</text><text x="100" y="36" text-anchor="middle">10 Questões (Passed 80%+)</text></g>
+
+        <!-- Delegation & Description & Discernment & Diligence -->
+        <g class="node acc" role="button" tabindex="0" data-id="l06" transform="translate(300,52)"><rect width="190" height="44"/><text x="95" y="20" text-anchor="middle">06. Delegation</text><text x="95" y="35" text-anchor="middle">Problem·Platform·Task</text></g>
+        <g class="node" role="button" tabindex="0" data-id="l07" transform="translate(500,52)"><rect width="175" height="44"/><text x="87" y="20" text-anchor="middle">07. Project Plan</text><text x="87" y="35" text-anchor="middle">Prática (~1h)</text></g>
+
+        <g class="node acc" role="button" tabindex="0" data-id="l08" transform="translate(300,136)"><rect width="190" height="44"/><text x="95" y="20" text-anchor="middle">08. Description</text><text x="95" y="35" text-anchor="middle">Product·Process·Perf</text></g>
+        <g class="node teal" role="button" tabindex="0" data-id="l09" transform="translate(500,136)"><rect width="175" height="44"/><text x="87" y="20" text-anchor="middle">09. Prompting</text><text x="87" y="35" text-anchor="middle">6 Técnicas + Meta</text></g>
+
+        <g class="node acc" role="button" tabindex="0" data-id="l10" transform="translate(300,248)"><rect width="190" height="44"/><text x="95" y="20" text-anchor="middle">10. Discernment</text><text x="95" y="35" text-anchor="middle">Product·Process·Perf</text></g>
+        <g class="node vio" role="button" tabindex="0" data-id="l11" transform="translate(500,248)"><rect width="175" height="44"/><text x="87" y="20" text-anchor="middle">11. Desc-Disc Loop</text><text x="87" y="35" text-anchor="middle">Ciclo Iterativo</text></g>
+
+        <g class="node acc" role="button" tabindex="0" data-id="l12" transform="translate(300,356)"><rect width="190" height="44"/><text x="95" y="20" text-anchor="middle">12. Diligence</text><text x="95" y="35" text-anchor="middle">Creation·Transp·Deploy</text></g>
+        <g class="node" role="button" tabindex="0" data-id="l13" transform="translate(500,422)"><rect width="175" height="44"/><text x="87" y="20" text-anchor="middle">13. Conclusion</text><text x="87" y="35" text-anchor="middle">Síntese &amp; Prática</text></g>
+      </svg>
+      <div class="panel" id="node-detail"></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const NODES = {
+  l01:{t:"01. Introduction to AI Fluency",m:"Intro · 15 min",yt:"https://youtu.be/JpGtOfSgR-c",note:"notas/01-Introduction-to-AI-Fluency.md",d:"Define AI Fluency como interagir com IA de forma efetiva, eficiente, ética e segura. Muda o foco de truques passageiros para competências duradouras.",tags:["Efetiva","Eficiente","Ética","Segura"]},
+  l02:{t:"02. Why do we need AI Fluency?",m:"Framework · 7 min",yt:"https://youtu.be/4szRHy_CT7s",note:"notas/02-Why-Do-We-Need-AI-Fluency.md",d:"Apresenta os 3 modos de colaboração: Automation (tarefa definida), Augmentation (parceria criativa/analítica) e Agency (atuação autônoma sob visão de diretor).",tags:["Automation","Augmentation","Agency"]},
+  l03:{t:"03. The 4D Framework",m:"Framework · 45 min",yt:"https://youtu.be/W4Ua6XFfX9w",note:"notas/03-The-4D-Framework.md",d:"Visão integrada das 4 competências: Delegation, Description, Discernment e Diligence — aplicáveis a qualquer modelo ou modo de interação.",tags:["Delegation","Description","Discernment","Diligence"]},
+  l04:{t:"04. Generative AI Fundamentals",m:"Deep Dive 1 · 6 min",yt:"https://youtu.be/RyvXxApfHkk",note:"notas/04-Generative-AI-Fundamentals.md",d:"Transformers (2017) + dados + compute -> Scaling Laws. Pre-training (predição) vs Fine-tuning (HHH). O modelo gera texto estatisticamente na Context Window.",tags:["Transformer","Scaling Laws","Context Window"]},
+  l05:{t:"05. Capabilities & Limitations",m:"Deep Dive 1 · 9 min",yt:"https://youtu.be/W5cga7xipRI",note:"notas/05-Capabilities-and-Limitations.md",d:"Forças (versatilidade, memória de sessão, ferramentas) vs limites (Knowledge Cutoff, Alucinações, janela FIFO, Não-determinismo/temperature, RAG).",tags:["Cutoff","Alucinações","RAG","Temperature"]},
+  l06:{t:"06. A Closer Look at Delegation",m:"Delegation · 20 min",yt:"https://youtu.be/EljzyfdYkrc",note:"notas/06-A-Closer-Look-at-Delegation.md",d:"3 pilares: Problem Awareness (meta clara antes da IA), Platform Awareness (forças/limites do modelo) e Task Delegation (divisão estratégica humano vs IA).",tags:["Problem Awareness","Platform Awareness","Task Delegation"]},
+  l07:{t:"07. Project Planning and Delegation",m:"Delegation · Prática",yt:null,note:"notas/07-Project-Planning-and-Delegation.md",d:"Exercício guiado: escolher um projeto de ~1h, refinar visão em diálogo com Claude e dividir tarefas entre humano e IA.",tags:["Projeto Prático","Planejamento"]},
+  l08:{t:"08. A Closer Look at Description",m:"Description · 15 min",yt:"https://youtu.be/DmgujoZ1mmk",note:"notas/08-A-Closer-Look-at-Description.md",d:"IA não lê mentes nem é máquina de vendas. 3 pilares: Product (o quê/formato), Process (método/passos) e Performance (postura/tom na interação).",tags:["Product","Process","Performance"]},
+  l09:{t:"09. Effective Prompting Techniques",m:"Deep Dive 2 · 15 min",yt:"https://youtu.be/2YCaBqP8muw",note:"notas/09-Effective-Prompting-Techniques.md",d:"6 técnicas: contexto, exemplos (few-shot), restrições, quebra em passos (CoT), pensar antes de agir e papel/tom — mais a arma secreta de pedir ajuda para melhorar o prompt.",tags:["Few-Shot","Chain-of-Thought","Meta-Prompting"]},
+  l10:{t:"10. A Closer Look at Discernment",m:"Discernment · 20 min",yt:"https://youtu.be/Y0KidGr9Z2Y",note:"notas/10-A-Closer-Look-at-Discernment.md",d:"Controle de qualidade humano: Product Discernment (precisão/valor), Process Discernment (lógica/desvios) e Performance Discernment (estilo da interação).",tags:["Controle de Qualidade","Feedback"]},
+  l11:{t:"11. The Description-Discernment Loop",m:"Loop · 10 min + prática",yt:null,note:"notas/11-The-Description-Discernment-Loop.md",d:"Executar o projeto da Aula 07 em ciclos contínuos de Descrever -> Discernir -> Refinar, mantendo a decisão final e autoria com o humano.",tags:["Loop Iterativo","Prática"]},
+  l12:{t:"12. A Closer Look at Diligence",m:"Diligence · 20 min",yt:"https://youtu.be/QbLf2zb3oPc",note:"notas/12-A-Closer-Look-at-Diligence.md",d:"Ética e segurança: Creation Diligence (escolha/privacidade), Transparency Diligence (divulgar papel da IA) e Deployment Diligence (verificar e assumir autoria) + Diligence Statement.",tags:["Creation","Transparency","Deployment"]},
+  l13:{t:"13. Conclusion",m:"Conclusão · 30 min",yt:"https://youtu.be/ytEN_iAk09c",note:"notas/13-Conclusion.md",d:"Consolidação: os 4Ds amplificam a expertise humana e permanecem válidos enquanto modelos evoluem.",tags:["Síntese","Prática Contínua"]},
+  l14:{t:"14. Course Quiz Oficial",m:"Avaliação · 8 min",yt:null,note:"notas/14-Course-Quiz-Oficial.md",d:"As 10 questões oficiais do curso (aprovação >= 80%). Todas disponíveis na aba 3 para treino cronometrado.",tags:["10 Questões Oficiais","Passed"]}
+};
+
+
+function showNode(id) {
+  const x = NODES[id];
+  document.querySelectorAll('.node').forEach(n => n.classList.toggle('active', n.dataset.id === id));
+  document.getElementById('node-detail').innerHTML = `
+    <div class="eyebrow">${x.m}</div>
+    <h3>${x.t}</h3>
+    <p>${x.d}</p>
+    <div style="margin:10px 0;">${x.tags.map(t => `<span class="pill teal">${t}</span>`).join('')}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+      <a class="btn-sm" href="${x.note}" target="_blank">Abrir Nota Markdown</a>
+    </div>`;
+}
+document.querySelectorAll('.node').forEach(n => {
+  n.addEventListener('click', () => showNode(n.dataset.id));
+  n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showNode(n.dataset.id); } });
+});
+showNode('l01');
+// Tabs
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.tab).classList.add('active');
+}));
+
+</script>
+</body>
+</html>
