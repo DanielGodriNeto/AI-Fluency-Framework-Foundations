@@ -3,432 +3,231 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mapa Interativo — AI Fluency: Framework and Foundations (Claude Academy)</title>
+  <title>4D.LAB · AI Fluency: Framework & Foundations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #0d1117; --ink: #e6edf3; --mute: #8b949e; --line: #30363d; --card: #161b22;
-      --acc: #f59e0b; --teal: #38bdf8; --emerald: #10b981; --violet: #a78bfa;
-      --ok-bg: rgba(16,185,129,0.14); --bad-bg: rgba(248,81,73,0.14);
-      --font-mono: "Cascadia Code", Consolas, monospace;
+      --chassis: #ECEAE4; --panel: #F5F4EF; --panel-2: #FFFFFF; --ink: #141414;
+      --mute: #6E6C65; --grid: #141414; --orange: #FF4D00;
+      --ok: #0F9D58; --ok-bg: rgba(15,157,88,0.12); --bad-bg: rgba(255,77,0,0.12);
+      --hatch: rgba(20,20,20,0.06);
+    }
+    body.dark {
+      --chassis: #0F0F12; --panel: #16161B; --panel-2: #1E1E24; --ink: #F3F2EE;
+      --mute: #8E8D86; --grid: #2E2E36; --orange: #FF5500;
+      --ok: #10B981; --ok-bg: rgba(16,185,129,0.15); --bad-bg: rgba(255,85,0,0.16);
+      --hatch: rgba(255,255,255,0.04);
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
-    .wrap { max-width: 1220px; margin: 0 auto; padding: 30px 20px 72px; }
-    h1, h2, h3 { font-family: var(--font-mono); margin: 0 0 8px; letter-spacing: -0.02em; }
-    .eyebrow { font: 700 0.76rem var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--acc); margin-bottom: 6px; }
-    .lead { color: var(--mute); max-width: 82ch; margin: 0 0 18px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 22px; }
-    .tab { border: 1px solid var(--line); background: var(--card); color: var(--mute); padding: 8px 16px; border-radius: 6px; font: 600 0.85rem var(--font-mono); cursor: pointer; transition: 0.15s; }
-    .tab.active { background: rgba(245,158,11,0.14); color: var(--acc); border-color: var(--acc); }
-    .view { display: none; }
-    .view.active { display: block; }
-    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; margin-bottom: 18px; }
-    .graph-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: start; }
-    .lab-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; align-items: start; }
-    @media (max-width: 900px) { .graph-grid, .lab-grid { grid-template-columns: 1fr; } }
-    svg.graph {
-      width: 100%; height: 490px; background-color: #0d1117;
-      background-image: linear-gradient(to right, rgba(48,54,61,0.32) 1px, transparent 1px), linear-gradient(to bottom, rgba(48,54,61,0.32) 1px, transparent 1px);
-      background-size: 22px 22px; border: 1px solid var(--line); border-radius: 8px;
+    body {
+      margin: 0; background: var(--chassis); color: var(--ink);
+      font-family: "Space Grotesk", -apple-system, sans-serif;
+      display: grid; grid-template-columns: 68px 1fr; min-height: 100vh;
+      transition: background 0.15s, color 0.15s;
     }
-    .node { cursor: pointer; outline: none; }
-    .node rect { fill: #161b22; stroke: #30363d; stroke-width: 1.6; rx: 6; transition: fill 0.15s, stroke 0.15s; }
-    .node.teal rect { stroke: var(--teal); }
-    .node.acc rect { stroke: var(--acc); }
-    .node.vio rect { stroke: var(--violet); }
-    .node.done rect { stroke: var(--emerald); }
-    .node:hover rect { stroke: var(--acc); }
-    .node.active rect { fill: rgba(245,158,11,0.18); stroke: var(--acc); }
-    .node.teal.active rect { fill: rgba(56,189,248,0.18); stroke: var(--teal); }
-    .node.vio.active rect { fill: rgba(167,139,250,0.18); stroke: var(--violet); }
-    .node text { font: 600 11px var(--font-mono); fill: var(--ink); pointer-events: none; }
-    .node.active text { fill: #ffffff; }
-    .edge { stroke: #484f58; stroke-width: 1.4; fill: none; }
-    .pill { display: inline-block; font: 700 0.74rem var(--font-mono); padding: 3px 9px; border-radius: 4px; background: #21262d; color: var(--ink); margin: 2px 4px 2px 0; }
-    .pill.teal { background: rgba(56,189,248,0.14); color: var(--teal); }
-    .pill.acc { background: rgba(245,158,11,0.15); color: var(--acc); }
-    .pill.ok { background: var(--ok-bg); color: #34d399; }
-    .btn-sm { border: 1px solid var(--line); background: #21262d; color: var(--ink); padding: 6px 12px; border-radius: 6px; font: 600 0.8rem var(--font-mono); cursor: pointer; text-decoration: none; display: inline-block; }
-    .btn-sm:hover { border-color: var(--acc); }
-    .btn-sm.active { background: rgba(245,158,11,0.16); color: var(--acc); border-color: var(--acc); }
-    .btn-sm.ok { background: #10b981; border-color: #10b981; color: #09090b; }
-    .q-card { border-bottom: 1px solid var(--line); padding: 14px 0; }
-    .opt { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; background: #0d1117; color: var(--ink); cursor: pointer; font: inherit; }
-    .opt:hover { border-color: var(--acc); }
-    .opt.correct { background: var(--ok-bg); border-color: #10b981; font-weight: 600; color: #6ee7b7; }
-    .opt.wrong { background: var(--bad-bg); border-color: #f85149; color: #fca5a5; }
-    .rationale { margin-top: 8px; font-size: 0.88rem; color: var(--mute); display: none; }
+    .rail {
+      border-right: 1px solid var(--grid); background: var(--panel);
+      display: flex; flex-direction: column; align-items: center; padding: 14px 0; gap: 10px;
+      position: sticky; top: 0; height: 100vh;
+    }
+    .led { width: 10px; height: 10px; background: var(--orange); margin-bottom: 6px; }
+    .rail-btn {
+      width: 44px; height: 44px; border: 1px solid var(--grid); background: var(--chassis);
+      font: 700 12px "JetBrains Mono", monospace; cursor: pointer;
+      display: grid; place-items: center; color: var(--ink);
+      box-shadow: 2px 2px 0 var(--grid);
+    }
+    .rail-btn.active { background: var(--orange); color: #fff; transform: translate(1px,1px); box-shadow: 1px 1px 0 var(--grid); }
+    .theme-btn {
+      margin-top: 8px; width: 44px; padding: 6px 0; border: 1px solid var(--grid);
+      background: var(--panel-2); color: var(--ink); font: 700 9.5px "JetBrains Mono", monospace;
+      cursor: pointer; text-align: center;
+    }
+    .rail-foot { margin-top: auto; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 10px "JetBrains Mono", monospace; letter-spacing: 0.14em; color: var(--mute); }
+
+    .board { display: grid; grid-template-columns: repeat(12, 1fr); align-content: start; }
+    .cell { border-right: 1px solid var(--grid); border-bottom: 1px solid var(--grid); padding: 18px; background: var(--panel); }
+    .cell.alt { background: var(--chassis); }
+    .cell.hatch { background: repeating-linear-gradient(-45deg, transparent, transparent 6px, var(--hatch) 6px, var(--hatch) 7px); }
+    .coord { font: 700 10px "JetBrains Mono", monospace; color: var(--mute); letter-spacing: 0.08em; display: flex; justify-content: space-between; margin-bottom: 10px; text-transform: uppercase; }
+    .c-12 { grid-column: span 12; } .c-7 { grid-column: span 7; } .c-5 { grid-column: span 5; }
+    .c-6 { grid-column: span 6; } .c-8 { grid-column: span 8; } .c-4 { grid-column: span 4; }
+    @media (max-width: 920px) { .c-7,.c-5,.c-6,.c-8,.c-4 { grid-column: span 12; } }
+
+    .view { display: none; grid-column: span 12; grid-template-columns: repeat(12, 1fr); }
+    .view.active { display: grid; }
+    .hero-num { font: 700 clamp(2rem, 4vw, 3.3rem)/0.95 "JetBrains Mono", monospace; letter-spacing: -0.04em; }
+    .title-bar { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
+    .badge-te { background: var(--ink); color: var(--chassis); font: 700 11px "JetBrains Mono", monospace; padding: 5px 10px; border: 1px solid var(--grid); }
+    .badge-te.org { background: var(--orange); color: #fff; border-color: var(--orange); }
+
+    .btn-te {
+      border: 1px solid var(--grid); background: var(--panel-2); color: var(--ink);
+      padding: 6px 12px; font: 700 11.5px "JetBrains Mono", monospace; cursor: pointer;
+      text-decoration: none; display: inline-block; box-shadow: 2px 2px 0 var(--grid);
+    }
+    .btn-te.on { background: var(--orange); color: #fff; border-color: var(--orange); }
+    .btn-te.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .pill-te { display: inline-block; font: 700 10.5px "JetBrains Mono", monospace; padding: 3px 8px; border: 1px solid var(--grid); background: var(--chassis); margin: 2px 4px 2px 0; }
+
+    /* SVG Graph */
+    svg.graph { width: 100%; height: 420px; background: var(--panel-2); border: 1px solid var(--grid); }
+    .node { cursor: pointer; }
+    .node rect { fill: var(--panel); stroke: var(--grid); stroke-width: 1.5; }
+    .node.done rect { stroke: var(--ok); stroke-width: 2; }
+    .node.active rect { fill: var(--orange); stroke: var(--orange); }
+    .node text { font: 700 10.5px "JetBrains Mono", monospace; fill: var(--ink); pointer-events: none; }
+    .node.active text { fill: #fff; }
+    .edge { stroke: var(--mute); stroke-width: 1.3; fill: none; }
+
+    /* Tactile Switches & Diff */
+    .knob-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px dashed var(--grid); }
+    .knob-row:first-of-type { border-top: none; }
+    .knob-lbl { font: 700 12px "JetBrains Mono", monospace; }
+    .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--grid); }
+    .seg button { border: none; border-right: 1px solid var(--grid); background: var(--panel-2); color: var(--ink); padding: 5px 9px; font: 700 11px "JetBrains Mono", monospace; cursor: pointer; }
+    .seg button:last-child { border-right: none; }
+    .seg button.on { background: var(--ink); color: var(--chassis); }
+    .seg button.warn { background: var(--orange); color: #fff; }
+
+    .diff-line { font: 500 12.5px "JetBrains Mono", monospace; padding: 10px 12px; border: 1px solid var(--grid); margin-bottom: 8px; }
+    .diff-line.bad { background: var(--bad-bg); border-color: var(--orange); }
+    .diff-line.ok { background: var(--ok-bg); border-color: var(--ok); }
+    .in-te, textarea.in-te { width: 100%; border: 1px solid var(--grid); background: var(--panel-2); color: var(--ink); padding: 8px 10px; font: 600 12.5px "JetBrains Mono", monospace; outline: none; margin: 4px 0 10px; }
+    textarea.in-te { min-height: 68px; resize: vertical; }
+    pre.out-te { background: var(--panel-2); border: 1px solid var(--grid); padding: 12px; font: 12px/1.45 "JetBrains Mono", monospace; white-space: pre-wrap; margin: 0 0 10px; max-height: 250px; overflow-y: auto; }
+
+    .hit { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 10px 12px; border: 1px solid var(--grid); background: var(--panel-2); margin-bottom: 8px; font-size: 13px; }
+    .hit mark { background: var(--orange); color: #fff; padding: 0 3px; }
+    .q-card { border-bottom: 1px solid var(--grid); padding: 14px 0; }
+    .opt { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 9px 12px; border: 1px solid var(--grid); background: var(--panel-2); color: var(--ink); cursor: pointer; font: 500 13.5px "Space Grotesk", sans-serif; }
+    .opt.correct { background: var(--ok-bg); border-color: var(--ok); font-weight: 700; }
+    .opt.wrong { background: var(--bad-bg); border-color: var(--orange); }
+    .rationale { margin-top: 6px; font: 500 12.5px "JetBrains Mono", monospace; color: var(--mute); display: none; }
     .rationale.show { display: block; }
-    select, textarea, input[type="text"] { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: #0d1117; color: var(--ink); font: inherit; margin: 4px 0 10px; }
-    textarea { min-height: 76px; resize: vertical; font-family: var(--font-mono); font-size: 0.85rem; }
-    .chk-row { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(48,54,61,0.5); font-size: 0.9rem; }
-    .chk-row input { margin-top: 4px; accent-color: var(--acc); }
-    .status-bar { padding: 10px 14px; border-radius: 6px; font: 600 0.86rem var(--font-mono); background: var(--ok-bg); color: #34d399; border: 1px solid rgba(16,185,129,0.35); margin-top: 10px; }
-    .status-bar.warn { background: rgba(245,158,11,0.14); color: var(--acc); border-color: rgba(245,158,11,0.35); }
-    pre.out { background: #0d1117; border: 1px solid var(--line); border-radius: 6px; padding: 12px; font: 0.8rem/1.45 var(--font-mono); white-space: pre-wrap; color: #cbd5e1; max-height: 320px; overflow-y: auto; }
   </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="eyebrow">Claude Academy · Anthropic · 13 Aulas + Quiz Oficial (100% Concluído)</div>
-  <h1>AI Fluency: Framework &amp; Foundations — Blueprint Mono</h1>
-  <div style="background:#21262d;border-radius:99px;height:10px;max-width:440px;margin:8px 0 12px;overflow:hidden;"><div id="prog-bar" style="background:#10b981;width:100%;height:100%;transition:0.25s;"></div></div>
-  <p class="lead">Grafo interativo das 13 aulas com links diretos para os <b>11 vídeos do YouTube</b>, laboratório prático <b>4D Prompt Lab &amp; Diligence Statement</b>, e simulado de <b>25 questões</b> (10 oficiais + 15 simuladas) com <b>Prova Cronometrada (8 min)</b>.</p>
+  <aside class="rail">
+    <div class="led" title="ACTIVE"></div>
+    <button class="rail-btn active" data-view="v-graph" onclick="switchView('v-graph', this)" title="Grafo 13 Aulas">01</button>
+    <button class="rail-btn" data-view="v-radar" onclick="switchView('v-radar', this)" title="Radar & Delegation">02</button>
+    <button class="rail-btn" data-view="v-diff" onclick="switchView('v-diff', this)" title="Prompt Diff & Builder">03</button>
+    <button class="rail-btn" data-view="v-trans" onclick="switchView('v-trans', this)" title="Busca Transcrições">04</button>
+    <button class="rail-btn" data-view="v-quiz" onclick="switchView('v-quiz', this)" title="Quiz & Prova 8 min">05</button>
+    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()">DARK</button>
+    <div class="rail-foot">OP-4D // CLAUDE ACADEMY</div>
+  </aside>
 
-  <div class="tabs">
-    <button class="tab active" data-tab="grafo">1. Grafo do Curso &amp; Vídeos (13 aulas)</button>
-    <button class="tab" data-tab="lab">2. 4D Prompt Lab &amp; Auditoria</button>
-    <button class="tab" data-tab="quiz">3. Quiz Oficial &amp; Simulado (25 questões)</button>
-  </div>
-
-  <!-- TAB 1: GRAFO GLOBAL -->
-  <section id="grafo" class="view active">
-    <div class="graph-grid">
-      <svg class="graph" viewBox="0 0 700 490">
-        <!-- Edges -->
-        <path class="edge" d="M135,56 L135,88" />
-        <path class="edge" d="M135,132 L135,164" />
-        <path class="edge" d="M225,186 L300,108" />
-        <path class="edge" d="M225,186 L300,186" />
-        <path class="edge" stroke-dasharray="5,4" d="M135,208 L135,260" />
-        <path class="edge" d="M135,304 L135,336" />
-        <path class="edge" d="M225,186 L490,72" />
-        <path class="edge" d="M225,186 L490,152" />
-        <path class="edge" d="M225,186 L490,264" />
-        <path class="edge" d="M225,186 L490,378" />
-        <path class="edge" d="M580,102 L580,126" />
-        <path class="edge" d="M580,192 L580,214" />
-        <path class="edge" stroke-dasharray="4,3" d="M580,214 C670,214 670,308 580,308" />
-        <path class="edge" d="M580,308 L580,334" />
-        <path class="edge" d="M580,400 L580,432" />
-
-        <!-- Fundamentos -->
-        <g class="node active" role="button" tabindex="0" data-id="l01" transform="translate(35,14)"><rect width="200" height="42"/><text x="100" y="20" text-anchor="middle">01. Intro to AI Fluency</text><text x="100" y="34" text-anchor="middle" fill="#8b949e">Efetiva·Eficiente·Ética·Segura</text></g>
-        <g class="node" role="button" tabindex="0" data-id="l02" transform="translate(35,88)"><rect width="200" height="44"/><text x="100" y="20" text-anchor="middle">02. Why AI Fluency?</text><text x="100" y="35" text-anchor="middle">Automation·Augmentation·Agency</text></g>
-        <g class="node acc" role="button" tabindex="0" data-id="l03" transform="translate(35,164)"><rect width="200" height="44"/><text x="100" y="20" text-anchor="middle">03. The 4D Framework</text><text x="100" y="35" text-anchor="middle">Delegation·Desc·Disc·Dilig</text></g>
-
-        <!-- Deep Dive 1 -->
-        <g class="node teal" role="button" tabindex="0" data-id="l04" transform="translate(35,260)"><rect width="200" height="44"/><text x="100" y="20" text-anchor="middle">04. GenAI Fundamentals</text><text x="100" y="35" text-anchor="middle">Transformers·Scaling·Context</text></g>
-        <g class="node teal" role="button" tabindex="0" data-id="l05" transform="translate(35,336)"><rect width="200" height="44"/><text x="100" y="20" text-anchor="middle">05. Capabilities &amp; Limits</text><text x="100" y="35" text-anchor="middle">Cutoff·Hallucination·RAG</text></g>
-        <g class="node vio" role="button" tabindex="0" data-id="l14" transform="translate(35,420)"><rect width="200" height="46"/><text x="100" y="21" text-anchor="middle">14. Course Quiz Oficial</text><text x="100" y="36" text-anchor="middle">10 Questões (Passed 80%+)</text></g>
-
-        <!-- Delegation & Description & Discernment & Diligence -->
-        <g class="node acc" role="button" tabindex="0" data-id="l06" transform="translate(300,52)"><rect width="190" height="44"/><text x="95" y="20" text-anchor="middle">06. Delegation</text><text x="95" y="35" text-anchor="middle">Problem·Platform·Task</text></g>
-        <g class="node" role="button" tabindex="0" data-id="l07" transform="translate(500,52)"><rect width="175" height="44"/><text x="87" y="20" text-anchor="middle">07. Project Plan</text><text x="87" y="35" text-anchor="middle">Prática (~1h)</text></g>
-
-        <g class="node acc" role="button" tabindex="0" data-id="l08" transform="translate(300,136)"><rect width="190" height="44"/><text x="95" y="20" text-anchor="middle">08. Description</text><text x="95" y="35" text-anchor="middle">Product·Process·Perf</text></g>
-        <g class="node teal" role="button" tabindex="0" data-id="l09" transform="translate(500,136)"><rect width="175" height="44"/><text x="87" y="20" text-anchor="middle">09. Prompting</text><text x="87" y="35" text-anchor="middle">6 Técnicas + Meta</text></g>
-
-        <g class="node acc" role="button" tabindex="0" data-id="l10" transform="translate(300,248)"><rect width="190" height="44"/><text x="95" y="20" text-anchor="middle">10. Discernment</text><text x="95" y="35" text-anchor="middle">Product·Process·Perf</text></g>
-        <g class="node vio" role="button" tabindex="0" data-id="l11" transform="translate(500,248)"><rect width="175" height="44"/><text x="87" y="20" text-anchor="middle">11. Desc-Disc Loop</text><text x="87" y="35" text-anchor="middle">Ciclo Iterativo</text></g>
-
-        <g class="node acc" role="button" tabindex="0" data-id="l12" transform="translate(300,356)"><rect width="190" height="44"/><text x="95" y="20" text-anchor="middle">12. Diligence</text><text x="95" y="35" text-anchor="middle">Creation·Transp·Deploy</text></g>
-        <g class="node" role="button" tabindex="0" data-id="l13" transform="translate(500,422)"><rect width="175" height="44"/><text x="87" y="20" text-anchor="middle">13. Conclusion</text><text x="87" y="35" text-anchor="middle">Síntese &amp; Prática</text></g>
-      </svg>
-      <div class="panel" id="node-detail"></div>
-    </div>
-  </section>
-
-  <!-- TAB 2: 4D PROMPT LAB -->
-  <section id="lab" class="view">
-    <div class="lab-grid">
-      <div class="panel">
-        <h2>4D Prompt Builder &amp; Rubrica Interativa</h2>
-        <label>Cenário pré-carregado (ou edite livremente):
-          <select id="lab-preset" onchange="loadPreset()">
-            <option value="custom">Personalizado (em branco)</option>
-            <option value="comm">Comunicação: Campanha de e-mails</option>
-            <option value="research">Pesquisa: Análise de dataset</option>
-            <option value="code">Engenharia: Revisão de arquitetura</option>
-          </select>
-        </label>
-        <label>Modo de Colaboração:
-          <select id="lab-mode" onchange="buildPrompt()">
-            <option value="Augmentation">Augmentation (parceiro de raciocínio)</option>
-            <option value="Automation">Automation (execução direta com critério fechado)</option>
-            <option value="Agency">Agency (regras de comportamento autônomo)</option>
-          </select>
-        </label>
-        <label>Problem Awareness &amp; Delegation (o quê fica com você vs. IA):</label>
-        <textarea id="f-del" oninput="buildPrompt()" placeholder="Ex: Objetivo é X. Eu assumo a decisão final e fatos; quero que a IA estruture opções e aponte riscos."></textarea>
-
-        <label>Product + Process + Performance Description:</label>
-        <textarea id="f-desc" oninput="buildPrompt()" placeholder="Product: formato, público, tamanho. Process: passos/método. Performance: conciso e crítico."></textarea>
-
-        <label>Critério de Discernment (como você vai validar):</label>
-        <input type="text" id="f-disc" oninput="buildPrompt()" placeholder="Ex: Conferir premissas lógicas, exigir fontes e testar contra casos reais.">
-
-        <h3>Checklist de Qualidade 4D</h3>
-        <div id="chk-list"></div>
-        <div class="status-bar warn" id="lab-score">Score 4D: 0/8 critérios marcados</div>
-      </div>
-
-      <div class="panel">
-        <h2>Prompt Estruturado + Diligence Statement</h2>
-        <p class="lead" style="margin-bottom:8px;">Montado em tempo real aplicando as 6 técnicas da Aula 09 e o modelo da Aula 12.</p>
-        <pre class="out" id="prompt-out"></pre>
-        <button class="btn-sm active" onclick="copyOut()">Copiar Prompt + Diligence</button>
-        <span id="copy-msg" class="pill ok" style="display:none;">Copiado!</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 3: QUIZ -->
-  <section id="quiz" class="view">
-    <div class="panel">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
-        <div>
-          <h2 style="margin:0;">Quiz Oficial (10) + Simulado (15)</h2>
-          <span class="pill teal">Acertos: <b id="q-score">0</b>/25</span>
-          <span class="pill acc" id="exam-timer" style="display:none;">Prova: 08:00</span>
-        </div>
+  <main class="board">
+    <section class="cell alt c-12">
+      <div class="coord"><span>SYS.01 // AI FLUENCY: FRAMEWORK &amp; FOUNDATIONS</span><span id="prog-txt">PROGRESO: 0/14</span></div>
+      <div class="title-bar">
+        <div class="hero-num">4D<span style="color:var(--orange)">.</span>LAB</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn-sm active" onclick="startTimedExam()">Modo Prova Cronometrada (8 min)</button>
-          <button class="btn-sm" onclick="resetQuiz()">Limpar Respostas</button>
+          <span class="badge-te">13 AULAS</span>
+          <span class="badge-te">11 VÍDEOS YT</span>
+          <span class="badge-te org" id="top-status">MODO: SWISS STUDIO</span>
         </div>
       </div>
-      <div id="q-filters" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
-        <button class="btn-sm active" data-f="all" onclick="renderQuiz('all',this)">Todas (25)</button>
-        <button class="btn-sm" data-f="official" onclick="renderQuiz('official',this)">Só Oficiais (10)</button>
-        <button class="btn-sm" data-f="sim" onclick="renderQuiz('sim',this)">Só Simuladas (15)</button>
-        <button class="btn-sm" data-f="wrong" onclick="renderQuiz('wrong',this)">Só o que errei</button>
-      </div>
-      <div id="q-list"></div>
-    </div>
-  </section>
-</div>
+    </section>
 
+    <section id="v-graph" class="view active">
+      <div class="cell c-7">
+        <div class="coord"><span>VIZ.01 // GRAFO DO CURSO (13 AULAS + QUIZ)</span><span>CLIQUE NO NÓ</span></div>
+        <svg class="graph" viewBox="0 0 680 430">
+          <path class="edge" d="M120,52 L120,78"/><path class="edge" d="M120,122 L120,148"/>
+          <path class="edge" d="M210,170 L280,96"/><path class="edge" d="M210,170 L280,170"/>
+          <path class="edge" d="M210,170 L280,256"/><path class="edge" d="M210,170 L280,342"/>
+          <path class="edge" stroke-dasharray="4,3" d="M120,192 L120,236"/><path class="edge" d="M120,280 L120,308"/>
+          <path class="edge" d="M460,96 L490,96"/><path class="edge" d="M460,170 L490,170"/>
+          <path class="edge" d="M460,256 L490,256"/><path class="edge" d="M460,342 L490,342"/>
+
+          <g class="node active" data-id="l01" transform="translate(25,10)"><rect width="190" height="42"/><text x="95" y="25" text-anchor="middle">01. Intro AI Fluency</text></g>
+          <g class="node" data-id="l02" transform="translate(25,78)"><rect width="190" height="44"/><text x="95" y="26" text-anchor="middle">02. 3 Modes (A·A·A)</text></g>
+          <g class="node" data-id="l03" transform="translate(25,148)"><rect width="190" height="44"/><text x="95" y="26" text-anchor="middle">03. The 4D Framework</text></g>
+          <g class="node" data-id="l04" transform="translate(25,236)"><rect width="190" height="44"/><text x="95" y="26" text-anchor="middle">04. GenAI Fundamentals</text></g>
+          <g class="node" data-id="l05" transform="translate(25,308)"><rect width="190" height="44"/><text x="95" y="26" text-anchor="middle">05. Limits &amp; RAG</text></g>
+          <g class="node" data-id="l14" transform="translate(25,376)"><rect width="190" height="42"/><text x="95" y="25" text-anchor="middle">14. Quiz Oficial 10/10</text></g>
+
+          <g class="node" data-id="l06" transform="translate(280,74)"><rect width="180" height="44"/><text x="90" y="26" text-anchor="middle">06. Delegation</text></g>
+          <g class="node" data-id="l07" transform="translate(490,74)"><rect width="165" height="44"/><text x="82" y="26" text-anchor="middle">07. Project Plan</text></g>
+          <g class="node" data-id="l08" transform="translate(280,148)"><rect width="180" height="44"/><text x="90" y="26" text-anchor="middle">08. Description</text></g>
+          <g class="node" data-id="l09" transform="translate(490,148)"><rect width="165" height="44"/><text x="82" y="26" text-anchor="middle">09. 6 Prompting</text></g>
+          <g class="node" data-id="l10" transform="translate(280,234)"><rect width="180" height="44"/><text x="90" y="26" text-anchor="middle">10. Discernment</text></g>
+          <g class="node" data-id="l11" transform="translate(490,234)"><rect width="165" height="44"/><text x="82" y="26" text-anchor="middle">11. Desc-Disc Loop</text></g>
+          <g class="node" data-id="l12" transform="translate(280,320)"><rect width="180" height="44"/><text x="90" y="26" text-anchor="middle">12. Diligence</text></g>
+          <g class="node" data-id="l13" transform="translate(490,320)"><rect width="165" height="44"/><text x="82" y="26" text-anchor="middle">13. Conclusion</text></g>
+        </svg>
+      </div>
+      <div class="cell alt c-5" id="node-detail"></div>
+    </section>
+</main>
 <script>
+
 const NODES = {
-  l01:{t:"01. Introduction to AI Fluency",m:"Intro · 15 min",yt:"https://youtu.be/JpGtOfSgR-c",note:"notas/01-Introduction-to-AI-Fluency.md",d:"Define AI Fluency como interagir com IA de forma efetiva, eficiente, ética e segura. Muda o foco de truques passageiros para competências duradouras.",tags:["Efetiva","Eficiente","Ética","Segura"]},
-  l02:{t:"02. Why do we need AI Fluency?",m:"Framework · 7 min",yt:"https://youtu.be/4szRHy_CT7s",note:"notas/02-Why-Do-We-Need-AI-Fluency.md",d:"Apresenta os 3 modos de colaboração: Automation (tarefa definida), Augmentation (parceria criativa/analítica) e Agency (atuação autônoma sob visão de diretor).",tags:["Automation","Augmentation","Agency"]},
-  l03:{t:"03. The 4D Framework",m:"Framework · 45 min",yt:"https://youtu.be/W4Ua6XFfX9w",note:"notas/03-The-4D-Framework.md",d:"Visão integrada das 4 competências: Delegation, Description, Discernment e Diligence — aplicáveis a qualquer modelo ou modo de interação.",tags:["Delegation","Description","Discernment","Diligence"]},
-  l04:{t:"04. Generative AI Fundamentals",m:"Deep Dive 1 · 6 min",yt:"https://youtu.be/RyvXxApfHkk",note:"notas/04-Generative-AI-Fundamentals.md",d:"Transformers (2017) + dados + compute -> Scaling Laws. Pre-training (predição) vs Fine-tuning (HHH). O modelo gera texto estatisticamente na Context Window.",tags:["Transformer","Scaling Laws","Context Window"]},
-  l05:{t:"05. Capabilities & Limitations",m:"Deep Dive 1 · 9 min",yt:"https://youtu.be/W5cga7xipRI",note:"notas/05-Capabilities-and-Limitations.md",d:"Forças (versatilidade, memória de sessão, ferramentas) vs limites (Knowledge Cutoff, Alucinações, janela FIFO, Não-determinismo/temperature, RAG).",tags:["Cutoff","Alucinações","RAG","Temperature"]},
-  l06:{t:"06. A Closer Look at Delegation",m:"Delegation · 20 min",yt:"https://youtu.be/EljzyfdYkrc",note:"notas/06-A-Closer-Look-at-Delegation.md",d:"3 pilares: Problem Awareness (meta clara antes da IA), Platform Awareness (forças/limites do modelo) e Task Delegation (divisão estratégica humano vs IA).",tags:["Problem Awareness","Platform Awareness","Task Delegation"]},
-  l07:{t:"07. Project Planning and Delegation",m:"Delegation · Prática",yt:null,note:"notas/07-Project-Planning-and-Delegation.md",d:"Exercício guiado: escolher um projeto de ~1h, refinar visão em diálogo com Claude e dividir tarefas entre humano e IA.",tags:["Projeto Prático","Planejamento"]},
-  l08:{t:"08. A Closer Look at Description",m:"Description · 15 min",yt:"https://youtu.be/DmgujoZ1mmk",note:"notas/08-A-Closer-Look-at-Description.md",d:"IA não lê mentes nem é máquina de vendas. 3 pilares: Product (o quê/formato), Process (método/passos) e Performance (postura/tom na interação).",tags:["Product","Process","Performance"]},
-  l09:{t:"09. Effective Prompting Techniques",m:"Deep Dive 2 · 15 min",yt:"https://youtu.be/2YCaBqP8muw",note:"notas/09-Effective-Prompting-Techniques.md",d:"6 técnicas: contexto, exemplos (few-shot), restrições, quebra em passos (CoT), pensar antes de agir e papel/tom — mais a arma secreta de pedir ajuda para melhorar o prompt.",tags:["Few-Shot","Chain-of-Thought","Meta-Prompting"]},
-  l10:{t:"10. A Closer Look at Discernment",m:"Discernment · 20 min",yt:"https://youtu.be/Y0KidGr9Z2Y",note:"notas/10-A-Closer-Look-at-Discernment.md",d:"Controle de qualidade humano: Product Discernment (precisão/valor), Process Discernment (lógica/desvios) e Performance Discernment (estilo da interação).",tags:["Controle de Qualidade","Feedback"]},
-  l11:{t:"11. The Description-Discernment Loop",m:"Loop · 10 min + prática",yt:null,note:"notas/11-The-Description-Discernment-Loop.md",d:"Executar o projeto da Aula 07 em ciclos contínuos de Descrever -> Discernir -> Refinar, mantendo a decisão final e autoria com o humano.",tags:["Loop Iterativo","Prática"]},
-  l12:{t:"12. A Closer Look at Diligence",m:"Diligence · 20 min",yt:"https://youtu.be/QbLf2zb3oPc",note:"notas/12-A-Closer-Look-at-Diligence.md",d:"Ética e segurança: Creation Diligence (escolha/privacidade), Transparency Diligence (divulgar papel da IA) e Deployment Diligence (verificar e assumir autoria) + Diligence Statement.",tags:["Creation","Transparency","Deployment"]},
-  l13:{t:"13. Conclusion",m:"Conclusão · 30 min",yt:"https://youtu.be/ytEN_iAk09c",note:"notas/13-Conclusion.md",d:"Consolidação: os 4Ds amplificam a expertise humana e permanecem válidos enquanto modelos evoluem.",tags:["Síntese","Prática Contínua"]},
-  l14:{t:"14. Course Quiz Oficial",m:"Avaliação · 8 min",yt:null,note:"notas/14-Course-Quiz-Oficial.md",d:"As 10 questões oficiais do curso (aprovação >= 80%). Todas disponíveis na aba 3 para treino cronometrado.",tags:["10 Questões Oficiais","Passed"]}
+  l01:{t:"01. Introduction to AI Fluency",m:"Intro · 15 min",yt:"https://youtu.be/JpGtOfSgR-c",note:"notas/01-Introduction-to-AI-Fluency.md",d:"AI Fluency = interagir de forma efetiva, eficiente, ética e segura.",tags:["Efetiva","Eficiente","Ética","Segura"]},
+  l02:{t:"02. Why do we need AI Fluency?",m:"Framework · 7 min",yt:"https://youtu.be/4szRHy_CT7s",note:"notas/02-Why-Do-We-Need-AI-Fluency.md",d:"3 modos: Automation, Augmentation e Agency (humano como diretor).",tags:["Automation","Augmentation","Agency"]},
+  l03:{t:"03. The 4D Framework",m:"Framework · 45 min",yt:"https://youtu.be/W4Ua6XFfX9w",note:"notas/03-The-4D-Framework.md",d:"As 4 competências: Delegation, Description, Discernment e Diligence.",tags:["Delegation","Description","Discernment","Diligence"]},
+  l04:{t:"04. Generative AI Fundamentals",m:"Deep Dive 1 · 6 min",yt:"https://youtu.be/RyvXxApfHkk",note:"notas/04-Generative-AI-Fundamentals.md",d:"Transformer (2017) + Scaling Laws. Pre-training vs Fine-tuning e Context Window.",tags:["Transformer","Scaling Laws","Context Window"]},
+  l05:{t:"05. Capabilities & Limitations",m:"Deep Dive 1 · 9 min",yt:"https://youtu.be/W5cga7xipRI",note:"notas/05-Capabilities-and-Limitations.md",d:"Cutoff, Alucinações, Não-determinismo (temperature) e mitigação com RAG.",tags:["Cutoff","Alucinações","RAG","Temperature"]},
+  l06:{t:"06. A Closer Look at Delegation",m:"Delegation · 20 min",yt:"https://youtu.be/EljzyfdYkrc",note:"notas/06-A-Closer-Look-at-Delegation.md",d:"Problem Awareness + Platform Awareness + Task Delegation.",tags:["Problem","Platform","Task"]},
+  l07:{t:"07. Project Planning & Delegation",m:"Delegation · Prática",yt:null,note:"notas/07-Project-Planning-and-Delegation.md",d:"Definir projeto de ~1h em diálogo socrático e dividir tarefas.",tags:["Projeto Prático"]},
+  l08:{t:"08. A Closer Look at Description",m:"Description · 15 min",yt:"https://youtu.be/DmgujoZ1mmk",note:"notas/08-A-Closer-Look-at-Description.md",d:"Product (o quê) + Process (como fazer) + Performance (como interagir).",tags:["Product","Process","Performance"]},
+  l09:{t:"09. Effective Prompting",m:"Deep Dive 2 · 15 min",yt:"https://youtu.be/2YCaBqP8muw",note:"notas/09-Effective-Prompting-Techniques.md",d:"6 técnicas: contexto, few-shot, restrições, CoT, think first e papel + meta-prompt.",tags:["Few-Shot","Think First","Meta-Prompt"]},
+  l10:{t:"10. A Closer Look at Discernment",m:"Discernment · 20 min",yt:"https://youtu.be/Y0KidGr9Z2Y",note:"notas/10-A-Closer-Look-at-Discernment.md",d:"Controle de qualidade: Product, Process e Performance Discernment.",tags:["Qualidade","Feedback"]},
+  l11:{t:"11. Description-Discernment Loop",m:"Loop · 10 min",yt:null,note:"notas/11-The-Description-Discernment-Loop.md",d:"Ciclo iterativo mantendo julgamento e autoria final com o humano.",tags:["Loop Iterativo"]},
+  l12:{t:"12. A Closer Look at Diligence",m:"Diligence · 20 min",yt:"https://youtu.be/QbLf2zb3oPc",note:"notas/12-A-Closer-Look-at-Diligence.md",d:"Creation, Transparency e Deployment Diligence + Diligence Statement.",tags:["Creation","Transparency","Deployment"]},
+  l13:{t:"13. Conclusion",m:"Conclusão · 30 min",yt:"https://youtu.be/ytEN_iAk09c",note:"notas/13-Conclusion.md",d:"Síntese: os 4Ds amplificam sua expertise em qualquer modelo.",tags:["Síntese"]},
+  l14:{t:"14. Course Quiz Oficial",m:"Avaliação · 8 min",yt:null,note:"notas/14-Course-Quiz-Oficial.md",d:"10 questões oficiais do curso (Passed 80%+).",tags:["10 Oficiais"]}
 };
 
-let doneNodes = JSON.parse(localStorage.getItem('aif_done_v1') || '{}');
-let activeId = 'l01';
-
-function updateProgress() {
-  const count = Object.keys(doneNodes).filter(k => doneNodes[k]).length;
-  const pct = Math.max(8, Math.round((count / 14) * 100));
-  document.getElementById('prog-bar').style.width = pct + '%';
-  document.querySelectorAll('.node').forEach(n => {
-    n.classList.toggle('done', !!doneNodes[n.dataset.id]);
-  });
+let doneNodes = JSON.parse(localStorage.getItem('aif_done_v2') || '{}');
+function syncProgress() {
+  const n = Object.keys(doneNodes).filter(k => doneNodes[k]).length;
+  document.getElementById('prog-txt').textContent = `PROGRESSO: ${n}/14`;
+  document.querySelectorAll('.node').forEach(el => el.classList.toggle('done', !!doneNodes[el.dataset.id]));
 }
-
 function showNode(id) {
-  activeId = id;
   const x = NODES[id];
-  document.querySelectorAll('.node').forEach(n => n.classList.toggle('active', n.dataset.id === id));
-  const isDone = !!doneNodes[id];
+  document.querySelectorAll('.node').forEach(el => el.classList.toggle('active', el.dataset.id === id));
+  const ok = !!doneNodes[id];
   document.getElementById('node-detail').innerHTML = `
-    <div class="eyebrow">${x.m}</div>
-    <h3>${x.t}</h3>
-    <p>${x.d}</p>
-    <div style="margin:10px 0;">${x.tags.map(t => `<span class="pill teal">${t}</span>`).join('')}</div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
-      ${x.yt ? `<a class="btn-sm active" href="${x.yt}" target="_blank" rel="noopener">Assistir no YouTube</a>` : '<span class="pill">Atividade sem vídeo</span>'}
-      <a class="btn-sm" href="${x.note}" target="_blank">Abrir Nota Markdown</a>
-      <button class="btn-sm ${isDone ? 'ok' : ''}" onclick="toggleDone('${id}')">${isDone ? 'Revisada' : 'Marcar como revisada'}</button>
+    <div class="coord"><span>${x.m}</span><span>${ok ? 'REVISADA' : 'ABERTA'}</span></div>
+    <h2 style="margin:0 0 8px;font-family:'JetBrains Mono',monospace;font-size:1.1rem;">${x.t}</h2>
+    <p style="margin:0 0 12px;">${x.d}</p>
+    <div style="margin-bottom:14px;">${x.tags.map(t => `<span class="pill-te">${t}</span>`).join('')}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      ${x.yt ? `<a class="btn-te on" href="${x.yt}" target="_blank" rel="noopener">YOUTUBE ↗</a>` : ''}
+      <a class="btn-te" href="${x.note}" target="_blank">NOTA .MD</a>
+      <button class="btn-te ${ok ? 'ok' : ''}" onclick="toggleDone('${id}')">${ok ? 'REVISADA ✓' : 'MARCAR REVISADA'}</button>
     </div>`;
 }
 window.toggleDone = (id) => {
   doneNodes[id] = !doneNodes[id];
-  localStorage.setItem('aif_done_v1', JSON.stringify(doneNodes));
-  updateProgress();
-  showNode(id);
+  localStorage.setItem('aif_done_v2', JSON.stringify(doneNodes));
+  syncProgress(); showNode(id);
 };
-document.querySelectorAll('.node').forEach(n => {
-  n.addEventListener('click', () => showNode(n.dataset.id));
-  n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showNode(n.dataset.id); } });
-});
-updateProgress();
-showNode('l01');
+document.querySelectorAll('.node').forEach(el => el.addEventListener('click', () => showNode(el.dataset.id)));
+syncProgress(); showNode('l01');
 
-// Tabs
-document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
-  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+window.switchView = (id, btn) => {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  t.classList.add('active');
-  document.getElementById(t.dataset.tab).classList.add('active');
-}));
-
-// 4D Prompt Lab
-const CHECKS = [
-  "Problem Awareness: objetivo e critério de sucesso claros",
-  "Task Delegation: papel humano vs. IA explícito",
-  "Product Description: formato, público e extensão definidos",
-  "Process Description: passos ou método especificados",
-  "Performance Description: tom/concisão/postura definidos",
-  "Think First / Examples: pediu raciocínio prévio ou deu exemplo",
-  "Discernment: plano de checagem factual e lógica definido",
-  "Diligence: zero dados sensíveis + plano de transparência"
-];
-const chkState = new Array(CHECKS.length).fill(false);
-document.getElementById('chk-list').innerHTML = CHECKS.map((c, i) => `
-  <label class="chk-row"><input type="checkbox" onchange="toggleChk(${i},this.checked)"><span>${c}</span></label>
-`).join('');
-window.toggleChk = (i, val) => { chkState[i] = val; buildPrompt(); };
-
-const PRESETS = {
-  custom: { mode:"Augmentation", del:"", desc:"", disc:"" },
-  comm: {
-    mode:"Augmentation",
-    del:"Objetivo: criar série de 3 e-mails de lançamento. Eu defino posicionamento e aprovação final; IA gera rascunhos e variações de assunto.",
-    desc:"Product: 3 e-mails (até 180 palavras cada) em tabela Markdown. Process: 1) dor do cliente, 2) prova de valor, 3) CTA único. Performance: tom direto, sem jargão corporativo.",
-    disc:"Verificar se números/promessas são reais e se o tom bate com a marca antes do envio."
-  },
-  research: {
-    mode:"Augmentation",
-    del:"Objetivo: sintetizar tendências de dataset anonimizado. IA agrupa padrões estatísticos; eu valido interpretações de negócio.",
-    desc:"Product: resumo executivo com 5 bullets + riscos. Process: pense passo a passo antes de concluir e liste limitações dos dados. Performance: objetivo e cético.",
-    disc:"Conferir cálculos em amostra e checar possíveis alucinações ou causalidade espúria."
-  },
-  code: {
-    mode:"Augmentation",
-    del:"Objetivo: revisar arquitetura de API antes de implementar. IA aponta gargalos e trade-offs; eu decido o design final.",
-    desc:"Product: lista priorizada de riscos (Alto/Médio/Baixo). Process: avalie segurança, latência e manutenibilidade nesta ordem. Performance: desafie minhas suposições.",
-    disc:"Testar recomendações contra requisitos reais do projeto antes de codar."
-  }
+  document.querySelectorAll('.rail-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
 };
-window.loadPreset = () => {
-  const p = PRESETS[document.getElementById('lab-preset').value];
-  document.getElementById('lab-mode').value = p.mode;
-  document.getElementById('f-del').value = p.del;
-  document.getElementById('f-desc').value = p.desc;
-  document.getElementById('f-disc').value = p.disc;
-  buildPrompt();
+window.toggleTheme = () => {
+  const dark = document.body.classList.toggle('dark');
+  localStorage.setItem('aif_theme_v2', dark ? 'dark' : 'light');
+  document.getElementById('theme-btn').textContent = dark ? 'LIGHT' : 'DARK';
 };
-window.buildPrompt = () => {
-  const mode = document.getElementById('lab-mode').value;
-  const del = document.getElementById('f-del').value.trim() || "[Defina seu objetivo, contexto e divisão humano vs. IA]";
-  const desc = document.getElementById('f-desc').value.trim() || "[Defina Product (formato/público), Process (etapas) e Performance (tom/postura)]";
-  const disc = document.getElementById('f-disc').value.trim() || "[Como você validará fatos, lógica e alinhamento]";
-  const hits = chkState.filter(Boolean).length;
-  const bar = document.getElementById('lab-score');
-  bar.textContent = `Score 4D: ${hits}/${CHECKS.length} critérios marcados` + (hits >= 6 ? " — Pronto para colaborar!" : " — Refine antes de enviar");
-  bar.className = "status-bar " + (hits >= 6 ? "" : "warn");
-  document.getElementById('prompt-out').textContent =
-`# Modo de Colaboração: ${mode}
-
-## 1. Contexto & Delegation
-${del}
-
-## 2. Description (Product · Process · Performance)
-${desc}
-Antes de gerar a resposta final, pense passo a passo sobre restrições e possíveis lacunas.
-
-## 3. Critério de Discernment (Revisão Humana)
-${disc}
-
----
-## Modelo de Diligence Statement (Uso Pós-Criação)
-"Na elaboração deste material, colaborei com [Sistema de IA] no modo ${mode} para [rascunho/análise/revisão]. Todo o conteúdo passou por verificação humana de fatos, lógica e adequação. Assumo total responsabilidade pela precisão e apresentação final."`;
-};
-window.copyOut = () => {
-  navigator.clipboard.writeText(document.getElementById('prompt-out').textContent);
-  const m = document.getElementById('copy-msg');
-  m.style.display = 'inline-block';
-  setTimeout(() => { m.style.display = 'none'; }, 1800);
-};
-buildPrompt();
-
-// Quiz (10 official + 15 simulated)
-const QUIZ = [
-  {cat:"official",q:"[Oficial 01] Which of the following best describes 'Transparency Diligence' within the Diligence competency?",opts:["Ensuring AI outputs are technically accurate","Being open and honest about AI's role in your work with those who need to know","Choosing the most advanced AI system available","Making AI work as fast as possible"],ans:1,why:"Transparency Diligence trata de divulgar com honestidade o papel da IA a quem precisa saber."},
-  {cat:"official",q:"[Oficial 02] The four core competencies in the AI Fluency Framework are known as 'The 4 Ds.' Which lists all four correctly?",opts:["Data, Delegation, Discernment, Documentation","Delegation, Description, Discernment, Diligence","Direction, Description, Decision-making, Diligence","Design, Description, Development, Deployment"],ans:1,why:"Os 4Ds oficiais são Delegation, Description, Discernment e Diligence."},
-  {cat:"official",q:"[Oficial 03] Which competency involves critically evaluating AI outputs, processes, and behaviors to ensure quality and appropriateness?",opts:["Delegation","Discernment","Description","Diligence"],ans:1,why:"Discernment é o controle de qualidade sobre Product, Process e Performance."},
-  {cat:"official",q:"[Oficial 04] Which best describes 'Product Description' within the Description competency?",opts:["Taking responsibility for AI-generated content accuracy","Explaining which AI platform to use for a task","Clearly defining what you want the AI to create or provide","Evaluating whether AI outputs meet your requirements"],ans:2,why:"Product Description define o entregável esperado (o quê, formato, público, estilo)."},
-  {cat:"official",q:"[Oficial 05] According to the AI Fluency Framework, what does AI Fluency mean?",opts:["The ability to work with AI effectively, efficiently, ethically, and safely","Becoming a technical expert in AI development","Using AI to automate all possible tasks","Memorizing the best prompts for different AI tools"],ans:0,why:"Os 4 eixos: effectively, efficiently, ethically, and safely."},
-  {cat:"official",q:"[Oficial 06] Which best describes 'Process Discernment' within the Discernment competency?",opts:["Deciding which AI system to use for a task","Assessing whether the AI's reasoning process and problem solving approach is effective","Judging the final quality of AI-generated content","Ensuring transparency about AI involvement in your work"],ans:1,why:"Process Discernment avalia como a IA raciocinou até chegar à resposta."},
-  {cat:"official",q:"[Oficial 07] Which competency focuses primarily on deciding what work should be done by AI versus what should be handled by humans?",opts:["Diligence","Discernment","Delegation","Description"],ans:2,why:"Delegation decide a divisão estratégica entre humano e IA."},
-  {cat:"official",q:"[Oficial 08] Which best describes 'Problem Awareness' within the Delegation competency?",opts:["Evaluating the quality of AI outputs","Knowing how to write effective prompts","Clearly defining your goals and understanding what work is needed before involving AI","Understanding which AI platform to use"],ans:2,why:"Problem Awareness vem antes da IA: ter clareza da meta e do trabalho envolvido."},
-  {cat:"official",q:"[Oficial 09] Which competency focuses on communicating clearly with AI systems about what you want, how you want it done, and how you want to interact?",opts:["Diligence","Delegation","Description","Discernment"],ans:2,why:"Description cobre Product (o quê), Process (como fazer) e Performance (como interagir)."},
-  {cat:"official",q:"[Oficial 10] According to the framework, what is the primary focus of the Diligence competency?",opts:["Writing better prompts for AI systems","Evaluating the quality of AI outputs","Making AI work faster and more efficiently","Responsible AI use, transparency, and accountability"],ans:3,why:"Diligence cobre Creation, Transparency e Deployment para uso ético e seguro."},
-  {cat:"sim",q:"[Simulada · Aula 02] No modo Agency, qual analogia descreve melhor o papel humano?",opts:["Roteirista escrevendo cada palavra exata","Diretor definindo visão, conhecimento e padrões de comportamento","Revisor passivo após a conclusão"],ans:1,why:"Em Agency você atua como diretor estabelecendo regras e limites para atuação autônoma."},
-  {cat:"sim",q:"[Simulada · Aula 02] Quando o modo Augmentation brilha mais que Automation?",opts:["Quando o problema é aberto, exploratório e exige diálogo criativo/analítico","Quando há apenas uma formatação repetitiva simples","Quando não queremos revisar nenhuma saída"],ans:0,why:"Augmentation usa a IA como parceira de raciocínio em problemas sem caminho óbvio."},
-  {cat:"sim",q:"[Simulada · Aula 04] Quais 3 avanços convergentes habilitaram os LLMs modernos e as Scaling Laws?",opts:["Transformer (2017), dados digitais em massa e poder computacional (GPUs/TPUs)","Apenas regras manuais de gramática","Bancos SQL com respostas pré-escritas"],ans:0,why:"Arquitetura Transformer + escala de dados + compute geraram capacidades emergentes."},
-  {cat:"sim",q:"[Simulada · Aula 04] O que é a Context Window de um LLM?",opts:["Memória de trabalho na sessão atual (prompts, respostas e arquivos anexados)","Armazenamento permanente na nuvem entre contas","Lista de sites bloqueados no navegador"],ans:0,why:"Sem ferramentas externas, o modelo só considera o que cabe na janela de contexto."},
-  {cat:"sim",q:"[Simulada · Aula 05] Por que LLMs podem alucinar com aparência confiante?",opts:["Porque geram texto prevendo continuações estatísticas plausíveis, não consultando verdades verificadas","Porque sempre ignoram o prompt do usuário","Porque a GPU está superaquecida"],ans:0,why:"A geração probabilística prioriza fluência linguística sobre verificação factual."},
-  {cat:"sim",q:"[Simulada · Aula 05] Qual parâmetro ajusta o grau de aleatoriedade (não-determinismo) na geração?",opts:["Temperature","Bandwidth","Clock speed"],ans:0,why:"Temperature controla a variabilidade probabilística das respostas."},
-  {cat:"sim",q:"[Simulada · Aula 05] O que é RAG (Retrieval-Augmented Generation)?",opts:["Conectar o modelo a bases de dados/documentos externos atualizados antes de responder","Apagar a primeira mensagem da janela FIFO","Desativar a etapa de fine-tuning"],ans:0,why:"RAG reduz lacunas de Knowledge Cutoff e falta de acesso a dados privados."},
-  {cat:"sim",q:"[Simulada · Aula 06] Diferença entre Platform Awareness e Task Delegation?",opts:["Platform = conhecer forças/limites dos sistemas de IA; Task = dividir trabalho entre humano e IA","São termos idênticos para escolher planos pagos","Task Delegation ocorre antes de entender o problema"],ans:0,why:"Primeiro entende o problema e a plataforma, depois distribui tarefas."},
-  {cat:"sim",q:"[Simulada · Aula 08] Diferença entre Process Description e Performance Description?",opts:["Process guia o método/passos da tarefa; Performance define como a IA interage com você","Performance mede apenas tempo de resposta","Process só serve para código"],ans:0,why:"Process = método de resolução; Performance = postura comunicativa (concisa, crítica, etc.)."},
-  {cat:"sim",q:"[Simulada · Aula 09] Por que pedir à IA que pense antes de responder melhora o resultado?",opts:["Porque estruturar fatores e restrições antes molda a geração final em vez de apenas racionalizar depois","Porque amplia permanentemente o knowledge cutoff","Porque dispensa exemplos few-shot"],ans:0,why:"Pensar antes da resposta eleva qualidade e expõe falhas de raciocínio cedo."},
-  {cat:"sim",q:"[Simulada · Aula 09] Qual é a 'arma secreta' do prompting ensinada na Aula 09?",opts:["Pedir à própria IA ajuda para redigir ou melhorar seu prompt (meta-prompting)","Repetir a mesma frase 5 vezes em maiúsculas","Nunca reiniciar uma conversa que saiu dos trilhos"],ans:0,why:"Explicar o objetivo e pedir ao modelo para ajudar a estruturar o prompt acelera muito o refinamento."},
-  {cat:"sim",q:"[Simulada · Aula 10] Quando a IA reinsere ideias que você já rejeitou em rodadas anteriores, qual discernimento detectou?",opts:["Process Discernment","Creation Diligence","Platform Awareness"],ans:0,why:"Process Discernment monitora desvios, loops circulares e falhas no caminho de raciocínio."},
-  {cat:"sim",q:"[Simulada · Aula 10] A IA está fazendo perguntas demais quando você pediu objetividade. Qual pilar avalia isso?",opts:["Performance Discernment","Product Description","Deployment Diligence"],ans:0,why:"Performance Discernment julga quão produtiva está sendo a dinâmica de comunicação."},
-  {cat:"sim",q:"[Simulada · Aula 12] Antes de colar dados confidenciais de clientes no chat, qual pilar da Diligence você aplica?",opts:["Creation Diligence","Transparency Diligence","Product Discernment"],ans:0,why:"Creation Diligence avalia escolha da ferramenta, privacidade, propriedade de dados e políticas."},
-  {cat:"sim",q:"[Simulada · Aula 12] Um jornalista revisa todos os fatos e assume autoria de matéria rascunhada com IA. Isso é:",opts:["Deployment Diligence","Process Description","Automation Mode"],ans:0,why:"Deployment Diligence é verificar precisão/vieses/direitos e assumir responsabilidade pelo que publica."}
-];
-
-let saved = JSON.parse(localStorage.getItem('aif_quiz_v1') || '{}');
-let curFilter = 'all';
-function updateScore() {
-  const hits = Object.entries(saved).filter(([i, o]) => QUIZ[i] && QUIZ[i].ans === o).length;
-  document.getElementById('q-score').textContent = hits;
+if (localStorage.getItem('aif_theme_v2') === 'dark') {
+  document.body.classList.add('dark');
+  document.getElementById('theme-btn').textContent = 'LIGHT';
 }
-window.renderQuiz = (filter, btn) => {
-  curFilter = filter;
-  if (btn) {
-    document.querySelectorAll('#q-filters .btn-sm').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-  }
-  const html = QUIZ.map((item, idx) => {
-    const picked = saved[idx];
-    if (filter === 'official' && item.cat !== 'official') return '';
-    if (filter === 'sim' && item.cat !== 'sim') return '';
-    if (filter === 'wrong' && (picked === undefined || picked === item.ans)) return '';
-    return `<div class="q-card"><b>${idx + 1}. ${item.q}</b>
-      ${item.opts.map((o, oi) => {
-        const cls = picked === oi ? (oi === item.ans ? 'opt correct' : 'opt wrong') : 'opt';
-        return `<button class="${cls}" onclick="ansQ(${idx},${oi})">${o}</button>`;
-      }).join('')}
-      <div class="rationale ${picked !== undefined ? 'show' : ''}">${item.why}</div></div>`;
-  }).join('');
-  document.getElementById('q-list').innerHTML = html || '<p class="lead">Nenhuma questão errada para revisar — parabéns!</p>';
-  updateScore();
-};
-window.ansQ = (idx, oi) => {
-  if (saved[idx] !== undefined && curFilter !== 'wrong') return;
-  saved[idx] = oi;
-  localStorage.setItem('aif_quiz_v1', JSON.stringify(saved));
-  renderQuiz(curFilter);
-};
-window.resetQuiz = () => {
-  saved = {};
-  localStorage.removeItem('aif_quiz_v1');
-  renderQuiz('all', document.querySelector('#q-filters [data-f="all"]'));
-};
-let examInterval = null;
-window.startTimedExam = () => {
-  if (examInterval) clearInterval(examInterval);
-  let secs = 480;
-  const el = document.getElementById('exam-timer');
-  el.style.display = 'inline-block';
-  const tick = () => {
-    const m = String(Math.floor(secs / 60)).padStart(2, '0');
-    const s = String(secs % 60).padStart(2, '0');
-    el.textContent = `Prova: ${m}:${s}`;
-    if (secs-- <= 0) { clearInterval(examInterval); el.textContent = 'Tempo esgotado!'; }
-  };
-  tick();
-  examInterval = setInterval(tick, 1000);
-  resetQuiz();
-};
-renderQuiz('all');
+
 </script>
 </body>
 </html>
