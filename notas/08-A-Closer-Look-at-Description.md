@@ -9,6 +9,9 @@ tags: [description, product-description, process-description, performance-descri
 
 # 08 — A closer look at Description
 
+> **Vídeo da aula (YouTube):** https://youtu.be/DmgujoZ1mmk  
+> **Duração:** 15 min (vídeo de 4 min + exercício *Bad Prompt Makeover*) · **Módulo:** Description
+
 ## Objetivos da Aula
 - Comunicar intenções com clareza e propósito a sistemas de IA.
 - Dominar os três tipos de descrição: **Product**, **Process** e **Performance Description**.
@@ -39,6 +42,20 @@ flowchart TD
     DESC --> P2["Process Description<br/>Passos, método, exemplos"]
     DESC --> P3["Performance Description<br/>Postura, concisão, desafio"]
 ```
+
+## Questões Simuladas (Baseadas na Transcrição)
+
+1. **O que caracteriza "Product Description" dentro da competência Description?**
+   - A) Definir se a IA deve ser concisa ou questionadora durante o bate-papo.
+   - B) Definir claramente o que você quer que a IA crie ou forneça (formato, público, estilo e requisitos de saída).
+   - C) Avaliar se o texto gerado contém erros factuais.
+   > **Resposta:** **B**. *Product Description* especifica o entregável esperado.
+
+2. **Qual é a diferença entre *Process Description* e *Performance Description*?**
+   - A) *Process* guia o método/passos para resolver a tarefa; *Performance* define o estilo comportamental e comunicativo da interação com você.
+   - B) *Process* é usado apenas para código Python e *Performance* para velocidade da GPU.
+   - C) Não existe diferença entre os dois.
+   > **Resposta:** **A**. *Process* = método de trabalho da tarefa; *Performance* = postura de colaboração/comunicação com o usuário.
 
 ## Conexões Obsidian
 - Anterior: [[07-Project-Planning-and-Delegation]]
