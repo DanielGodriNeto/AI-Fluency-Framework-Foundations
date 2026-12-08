@@ -65,7 +65,7 @@
     .btn-te {
       border: 1px solid var(--grid); background: var(--panel-2); color: var(--ink);
       padding: 6px 12px; font: 700 11.5px "JetBrains Mono", monospace; cursor: pointer;
-      text-decoration: none; display: inline-block; box-shadow: 2px 2px 0 var(--grid);
+      text-decoration: none; display: inline-block; box-shadow: 2px 2px 0 var(--grid); white-space: nowrap;
     }
     .btn-te.on { background: var(--orange); color: #fff; border-color: var(--orange); }
     .btn-te.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
@@ -323,11 +323,11 @@ function renderTasks() {
 renderTasks();
 
 const MKS = [
-  { t: "01.LOGO", bad: "- Make me a logo.", ok: "+ Product: SVG minimalista slate/âmbar\\n+ Process: 3 conceitos geométricos antes de refinar\\n+ Performance: faça 2 perguntas se faltar contexto" },
-  { t: "02.TUTOR", bad: "- Explain AWS VPC.", ok: "+ Product: 4 bullets + 1 analogia para graduação CC\\n+ Process: não dê resposta pronta; guie passo a passo\\n+ Performance: <120 palavras e questione minhas premissas" },
-  { t: "03.API", bad: "- Check if my FastAPI is good.", ok: "+ Product: lista de riscos High/Med/Low\\n+ Process: Think First em SQLi, auth e latência\\n+ Performance: cético, cite linhas exatas" },
-  { t: "04.FEW-SHOT", bad: "- Rewrite technical text simpler.", ok: "+ Examples (2-shot): 'quadratic speedup' -> '2x mais rápido'\\n+ Product: linguagem direta sem jargão" },
-  { t: "05.DADOS", bad: "- Analyze Q3 sales.", ok: "+ Process (CoT): 1. Top produtos 2. Delta Q2 3. Anomalias 4. Causas\\n+ Output: tabela Markdown + 3 riscos" },
+  { t: "01.LOGO", bad: "- Make me a logo.", ok: "+ Product: SVG minimalista slate/âmbar\n+ Process: 3 conceitos geométricos antes de refinar\n+ Performance: faça 2 perguntas se faltar contexto" },
+  { t: "02.TUTOR", bad: "- Explain AWS VPC.", ok: "+ Product: 4 bullets + 1 analogia para graduação CC\n+ Process: não dê resposta pronta; guie passo a passo\n+ Performance: <120 palavras e questione minhas premissas" },
+  { t: "03.API", bad: "- Check if my FastAPI is good.", ok: "+ Product: lista de riscos High/Med/Low\n+ Process: Think First em SQLi, auth e latência\n+ Performance: cético, cite linhas exatas" },
+  { t: "04.FEW-SHOT", bad: "- Rewrite technical text simpler.", ok: "+ Examples (2-shot): 'quadratic speedup' -> '2x mais rápido'\n+ Product: linguagem direta sem jargão" },
+  { t: "05.DADOS", bad: "- Analyze Q3 sales.", ok: "+ Process (CoT): 1. Top produtos 2. Delta Q2 3. Anomalias 4. Causas\n+ Output: tabela Markdown + 3 riscos" },
   { t: "06.META", bad: "- Help me write something about AI.", ok: "+ Meta-prompt: Quero atingir [objetivo X]; estruture o melhor prompt para eu revisar antes de executar." }
 ];
 window.showMK = (idx) => {
@@ -345,7 +345,7 @@ window.buildPrompt = () => {
   if (!out) return;
   const del = document.getElementById('f-del').value.trim() || "[Humano decide critério; IA gera rascunho]";
   const desc = document.getElementById('f-desc').value.trim() || "[Product + Process + Performance]";
-  out.textContent = `# Delegation\\n${del}\\n\\n# Description\\n${desc}\\nThink step by step before answering.\\n\\n# Diligence Statement\\n"Co-criado com IA; fatos, lógica e segurança verificados pelo autor."`;
+  out.textContent = `# Delegation\n${del}\n\n# Description\n${desc}\nThink step by step before answering.\n\n# Diligence Statement\n"Co-criado com IA; fatos, lógica e segurança verificados pelo autor."`;
 };
 window.copyOut = () => {
   navigator.clipboard.writeText(document.getElementById('prompt-out').textContent);
