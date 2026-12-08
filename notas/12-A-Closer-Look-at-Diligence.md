@@ -9,6 +9,9 @@ tags: [diligence, creation-diligence, transparency-diligence, deployment-diligen
 
 # 12 — A closer look at Diligence
 
+> **Vídeo da aula (YouTube):** https://youtu.be/QbLf2zb3oPc  
+> **Duração:** 20 min (vídeo de 7 min + criação de *Diligence Statement*) · **Módulo:** Diligence
+
 ## Objetivos da Aula
 - Compreender as implicações éticas e de segurança na colaboração com IA.
 - Dominar os três pilares da **Diligence**: *Creation*, *Transparency* e *Deployment Diligence*.
@@ -47,6 +50,20 @@ flowchart TD
     TR --> ST
     DP --> ST
 ```
+
+## Questões Simuladas (Baseadas na Transcrição)
+
+1. **O que melhor descreve "Transparency Diligence"?**
+   - A) Garantir que o código gerado rode na menor latência possível.
+   - B) Ser aberto e honesto sobre o papel da IA no seu trabalho com quem precisa saber.
+   - C) Escolher sempre o maior modelo de fronteira disponível.
+   > **Resposta:** **B**. *Transparency Diligence* trata da divulgação honesta e proporcional da participação da IA.
+
+2. **Qual pilar da Diligence exige verificar privacidade de dados e políticas da empresa *antes* de colar informações sensíveis em um chat de IA?**
+   - A) Deployment Diligence.
+   - B) Creation Diligence.
+   - C) Process Discernment.
+   > **Resposta:** **B**. *Creation Diligence* avalia qual ferramenta usar, segurança dos dados inseridos e conformidade antes/durante a criação.
 
 ## Conexões Obsidian
 - Anterior: [[11-The-Description-Discernment-Loop]]
