@@ -129,6 +129,50 @@
     </div>
   </section>
 
+  <!-- TAB 2: 4D PROMPT LAB -->
+  <section id="lab" class="view">
+    <div class="lab-grid">
+      <div class="panel">
+        <h2>4D Prompt Builder &amp; Rubrica Interativa</h2>
+        <label>Cenário pré-carregado (ou edite livremente):
+          <select id="lab-preset" onchange="loadPreset()">
+            <option value="custom">Personalizado (em branco)</option>
+            <option value="comm">Comunicação: Campanha de e-mails</option>
+            <option value="research">Pesquisa: Análise de dataset</option>
+            <option value="code">Engenharia: Revisão de arquitetura</option>
+          </select>
+        </label>
+        <label>Modo de Colaboração:
+          <select id="lab-mode" onchange="buildPrompt()">
+            <option value="Augmentation">Augmentation (parceiro de raciocínio)</option>
+            <option value="Automation">Automation (execução direta com critério fechado)</option>
+            <option value="Agency">Agency (regras de comportamento autônomo)</option>
+          </select>
+        </label>
+        <label>Problem Awareness &amp; Delegation (o quê fica com você vs. IA):</label>
+        <textarea id="f-del" oninput="buildPrompt()" placeholder="Ex: Objetivo é X. Eu assumo a decisão final e fatos; quero que a IA estruture opções e aponte riscos."></textarea>
+
+        <label>Product + Process + Performance Description:</label>
+        <textarea id="f-desc" oninput="buildPrompt()" placeholder="Product: formato, público, tamanho. Process: passos/método. Performance: conciso e crítico."></textarea>
+
+        <label>Critério de Discernment (como você vai validar):</label>
+        <input type="text" id="f-disc" oninput="buildPrompt()" placeholder="Ex: Conferir premissas lógicas, exigir fontes e testar contra casos reais.">
+
+        <h3>Checklist de Qualidade 4D</h3>
+        <div id="chk-list"></div>
+        <div class="status-bar warn" id="lab-score">Score 4D: 0/8 critérios marcados</div>
+      </div>
+
+      <div class="panel">
+        <h2>Prompt Estruturado + Diligence Statement</h2>
+        <p class="lead" style="margin-bottom:8px;">Montado em tempo real aplicando as 6 técnicas da Aula 09 e o modelo da Aula 12.</p>
+        <pre class="out" id="prompt-out"></pre>
+        <button class="btn-sm active" onclick="copyOut()">Copiar Prompt + Diligence</button>
+        <span id="copy-msg" class="pill ok" style="display:none;">Copiado!</span>
+      </div>
+    </div>
+  </section>
+
 </div>
 
 <script>
@@ -197,6 +241,86 @@ document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () =>
   t.classList.add('active');
   document.getElementById(t.dataset.tab).classList.add('active');
 }));
+
+// 4D Prompt Lab
+const CHECKS = [
+  "Problem Awareness: objetivo e critério de sucesso claros",
+  "Task Delegation: papel humano vs. IA explícito",
+  "Product Description: formato, público e extensão definidos",
+  "Process Description: passos ou método especificados",
+  "Performance Description: tom/concisão/postura definidos",
+  "Think First / Examples: pediu raciocínio prévio ou deu exemplo",
+  "Discernment: plano de checagem factual e lógica definido",
+  "Diligence: zero dados sensíveis + plano de transparência"
+];
+const chkState = new Array(CHECKS.length).fill(false);
+document.getElementById('chk-list').innerHTML = CHECKS.map((c, i) => `
+  <label class="chk-row"><input type="checkbox" onchange="toggleChk(${i},this.checked)"><span>${c}</span></label>
+`).join('');
+window.toggleChk = (i, val) => { chkState[i] = val; buildPrompt(); };
+
+const PRESETS = {
+  custom: { mode:"Augmentation", del:"", desc:"", disc:"" },
+  comm: {
+    mode:"Augmentation",
+    del:"Objetivo: criar série de 3 e-mails de lançamento. Eu defino posicionamento e aprovação final; IA gera rascunhos e variações de assunto.",
+    desc:"Product: 3 e-mails (até 180 palavras cada) em tabela Markdown. Process: 1) dor do cliente, 2) prova de valor, 3) CTA único. Performance: tom direto, sem jargão corporativo.",
+    disc:"Verificar se números/promessas são reais e se o tom bate com a marca antes do envio."
+  },
+  research: {
+    mode:"Augmentation",
+    del:"Objetivo: sintetizar tendências de dataset anonimizado. IA agrupa padrões estatísticos; eu valido interpretações de negócio.",
+    desc:"Product: resumo executivo com 5 bullets + riscos. Process: pense passo a passo antes de concluir e liste limitações dos dados. Performance: objetivo e cético.",
+    disc:"Conferir cálculos em amostra e checar possíveis alucinações ou causalidade espúria."
+  },
+  code: {
+    mode:"Augmentation",
+    del:"Objetivo: revisar arquitetura de API antes de implementar. IA aponta gargalos e trade-offs; eu decido o design final.",
+    desc:"Product: lista priorizada de riscos (Alto/Médio/Baixo). Process: avalie segurança, latência e manutenibilidade nesta ordem. Performance: desafie minhas suposições.",
+    disc:"Testar recomendações contra requisitos reais do projeto antes de codar."
+  }
+};
+window.loadPreset = () => {
+  const p = PRESETS[document.getElementById('lab-preset').value];
+  document.getElementById('lab-mode').value = p.mode;
+  document.getElementById('f-del').value = p.del;
+  document.getElementById('f-desc').value = p.desc;
+  document.getElementById('f-disc').value = p.disc;
+  buildPrompt();
+};
+window.buildPrompt = () => {
+  const mode = document.getElementById('lab-mode').value;
+  const del = document.getElementById('f-del').value.trim() || "[Defina seu objetivo, contexto e divisão humano vs. IA]";
+  const desc = document.getElementById('f-desc').value.trim() || "[Defina Product (formato/público), Process (etapas) e Performance (tom/postura)]";
+  const disc = document.getElementById('f-disc').value.trim() || "[Como você validará fatos, lógica e alinhamento]";
+  const hits = chkState.filter(Boolean).length;
+  const bar = document.getElementById('lab-score');
+  bar.textContent = `Score 4D: ${hits}/${CHECKS.length} critérios marcados` + (hits >= 6 ? " — Pronto para colaborar!" : " — Refine antes de enviar");
+  bar.className = "status-bar " + (hits >= 6 ? "" : "warn");
+  document.getElementById('prompt-out').textContent =
+`# Modo de Colaboração: ${mode}
+
+## 1. Contexto & Delegation
+${del}
+
+## 2. Description (Product · Process · Performance)
+${desc}
+Antes de gerar a resposta final, pense passo a passo sobre restrições e possíveis lacunas.
+
+## 3. Critério de Discernment (Revisão Humana)
+${disc}
+
+---
+## Modelo de Diligence Statement (Uso Pós-Criação)
+"Na elaboração deste material, colaborei com [Sistema de IA] no modo ${mode} para [rascunho/análise/revisão]. Todo o conteúdo passou por verificação humana de fatos, lógica e adequação. Assumo total responsabilidade pela precisão e apresentação final."`;
+};
+window.copyOut = () => {
+  navigator.clipboard.writeText(document.getElementById('prompt-out').textContent);
+  const m = document.getElementById('copy-msg');
+  m.style.display = 'inline-block';
+  setTimeout(() => { m.style.display = 'none'; }, 1800);
+};
+buildPrompt();
 
 </script>
 </body>
