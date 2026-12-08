@@ -12,11 +12,14 @@ tags: [moc, obsidian, ai-fluency, claude-academy, 4d-framework]
 > **Definição central:** Trabalhar com sistemas de IA de maneira **efetiva, eficiente, ética e segura** (*effective, efficient, ethical, and safe*).
 
 ## Ferramentas e Artefatos do Repositório
-- **Aplicação Interativa (Mapa + Quiz + 4D Prompt Lab):** [mapa-interativo.html](../mapa-interativo.html)
+- **Aplicação Interativa (Swiss / Teenage Engineering + Dark Mode):** [mapa-interativo.html](../mapa-interativo.html)
 - **Catálogo Estruturado de Vídeos (11 URLs YouTube):** [videos.json](../videos.json)
+- **Transcrições Integrais Indexadas (11 Aulas):** [transcripts.json](../transcripts.json)
 - **Cheatsheet de 1 Página:** [[CHEATSHEET-AI-Fluency]]
 - **Deck Anki (CSV):** [anki-ai-fluency.csv](./anki-ai-fluency.csv)
 - **Quiz Oficial Comentado (10/10):** [[14-Course-Quiz-Oficial]]
+- **Entrevista em Inglês & Ponte de Projetos:** [[15-Entrevista-Ingles-e-Projetos]]
+- **Caso Real (`local-ai-agent`):** [[16-Caso-Real-Local-AI-Agent-Diligence]]
 - **Badge de Conclusão:** [PDF](../assets/claude-academy-badge-ai-fluency-framework-foundations.pdf) · [PNG](../assets/claude-academy-badge-ai-fluency-framework-foundations.png)
 
 ---
