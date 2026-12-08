@@ -9,6 +9,9 @@ tags: [generative-ai, llm, transformers, scaling-laws, context-window]
 
 # 04 — Generative AI fundamentals
 
+> **Vídeo da aula (YouTube):** https://youtu.be/RyvXxApfHkk  
+> **Duração:** 6 min · **Módulo:** Deep Dive 1: What is Generative AI? (Part 1)
+
 ## Objetivos da Aula
 - Definir IA Generativa e diferenciá-la de outros tipos tradicionais de IA.
 - Reconhecer os pilares tecnológicos e o funcionamento básico dos LLMs (*Large Language Models*).
@@ -44,6 +47,20 @@ flowchart LR
     PT --> FT["Fine-tuning<br/>(HHH + Instruções)"]
     FT --> INF["Inferência na Context Window<br/>(Memória de Trabalho)"]
 ```
+
+## Questões Simuladas (Baseadas na Transcrição)
+
+1. **O que melhor descreve a "Context Window" de um LLM?**
+   - A) O banco de dados permanente onde todas as respostas ficam pré-gravadas.
+   - B) A memória de trabalho do modelo, limitada ao que cabe na interação atual (prompts, respostas e documentos anexados).
+   - C) A velocidade da GPU usada no pré-treinamento.
+   > **Resposta:** **B**. A *context window* delimita tudo o que o modelo consegue considerar em uma única interação sem ferramentas externas.
+
+2. **Durante o *pre-training*, qual tarefa fundamental o LLM executa para aprender linguagem e conceitos?**
+   - A) Buscar respostas em um índice do Google.
+   - B) Prever o que vem a seguir em sequências de bilhões de textos.
+   - C) Executar regras manuais *if/else* escritas por programadores.
+   > **Resposta:** **B**. O pré-treino consiste em prever a continuação estatística do texto em grande escala.
 
 ## Conexões Obsidian
 - Anterior: [[03-The-4D-Framework]]
