@@ -31,3 +31,16 @@ tags: [description, product-description, process-description, performance-descri
 
 ## Exercício da Aula — *Bad Prompt Makeover*
 - Pedir ao Claude prompts mal escritos para você reescrever aplicando **Product + Process + Performance Description** e comparar antes/depois; depois inverter os papéis.
+
+## Mapa Conceitual da Aula
+```mermaid
+flowchart TD
+    DESC["Description (Ponte Intenção → IA)"] --> P1["Product Description<br/>O quê, formato, público, estilo"]
+    DESC --> P2["Process Description<br/>Passos, método, exemplos"]
+    DESC --> P3["Performance Description<br/>Postura, concisão, desafio"]
+```
+
+## Conexões Obsidian
+- Anterior: [[07-Project-Planning-and-Delegation]]
+- Próxima: [[09-Effective-Prompting-Techniques]]
+- Relacionadas: [[10-A-Closer-Look-at-Discernment]], [[11-The-Description-Discernment-Loop]]
