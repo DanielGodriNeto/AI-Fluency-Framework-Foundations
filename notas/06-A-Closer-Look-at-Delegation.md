@@ -9,6 +9,9 @@ tags: [delegation, problem-awareness, platform-awareness, task-delegation]
 
 # 06 — A closer look at Delegation
 
+> **Vídeo da aula (YouTube):** https://youtu.be/EljzyfdYkrc  
+> **Duração:** 20 min (vídeo de 6 min + exercício prático) · **Módulo:** Delegation
+
 ## Objetivos da Aula
 - Dominar a competência **Delegation** e seus três pilares: *Problem Awareness*, *Platform Awareness* e *Task Delegation*.
 - Saber quando e como dividir tarefas entre humanos e IA nos modos *Automation*, *Augmentation* ou *Agency*.
@@ -42,6 +45,20 @@ flowchart TD
     PA --> TD
     PLA --> TD
 ```
+
+## Questões Simuladas (Baseadas na Transcrição)
+
+1. **O que significa "Problem Awareness" dentro da competência Delegation?**
+   - A) Conhecer todos os preços das APIs de modelos de linguagem.
+   - B) Definir claramente seus objetivos e entender qual trabalho é necessário antes mesmo de envolver a IA.
+   - C) Verificar se a resposta final da IA tem erros factuais.
+   > **Resposta:** **B**. *Problem Awareness* vem antes da IA: ter clareza de objetivos, critérios de sucesso e natureza das tarefas.
+
+2. **Qual é a diferença entre *Platform Awareness* e *Task Delegation*?**
+   - A) *Platform Awareness* é conhecer capacidades/limites dos sistemas de IA disponíveis; *Task Delegation* é distribuir estrategicamente cada parte do trabalho entre humano e IA.
+   - B) São sinônimos para escolher a temperatura do modelo.
+   - C) *Task Delegation* acontece antes de você saber qual é o seu problema.
+   > **Resposta:** **A**. Primeiro entende-se o problema (*Problem*), depois as ferramentas (*Platform*), e então divide-se o trabalho (*Task*).
 
 ## Conexões Obsidian
 - Anterior: [[05-Capabilities-and-Limitations]]
