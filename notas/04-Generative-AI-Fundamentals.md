@@ -33,3 +33,19 @@ tags: [generative-ai, llm, transformers, scaling-laws, context-window]
 1. Processamento de vastos volumes de informação no treino.
 2. **In-context learning:** adaptação a novas tarefas apenas com instruções ou exemplos no prompt, sem retreinar.
 3. **Capacidades emergentes** derivadas da escala.
+
+## Mapa Conceitual da Aula
+```mermaid
+flowchart LR
+    T["Transformer (2017)"] --> S["Scaling Laws<br/>(Capacidades Emergentes)"]
+    D["Dados Digitais"] --> S
+    C["Compute (GPUs/TPUs)"] --> S
+    S --> PT["Pre-training<br/>(Predição de token)"]
+    PT --> FT["Fine-tuning<br/>(HHH + Instruções)"]
+    FT --> INF["Inferência na Context Window<br/>(Memória de Trabalho)"]
+```
+
+## Conexões Obsidian
+- Anterior: [[03-The-4D-Framework]]
+- Próxima: [[05-Capabilities-and-Limitations]]
+- Relacionadas: [[06-A-Closer-Look-at-Delegation]], [[00-MAPA-AI-Fluency]]
