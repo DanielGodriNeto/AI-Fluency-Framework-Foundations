@@ -26,3 +26,16 @@ A conclusão amarra todo o mapa conceitual do curso:
 ### Mensagem Final
 - Sistemas de IA são poderosos, mas não são balas de prata: **são tão úteis e seguros quanto nossa fluência permite**.
 - Fluência não se domina da noite para o dia; ela cresce pela prática intencional em cada interação, mantendo a meta de atuar de forma **efetiva, eficiente, ética e segura**.
+
+## Mapa Conceitual da Aula
+```mermaid
+flowchart LR
+    E["Expertise Humana"] --> F["Prática Intencional dos 4Ds"]
+    F --> M["Automation · Augmentation · Agency"]
+    M --> R["Colaboração Efetiva, Eficiente, Ética e Segura"]
+```
+
+## Conexões Obsidian
+- Anterior: [[12-A-Closer-Look-at-Diligence]]
+- Próxima: [[14-Course-Quiz-Oficial]]
+- Mapa Central: [[00-MAPA-AI-Fluency]]
