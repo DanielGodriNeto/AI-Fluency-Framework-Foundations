@@ -9,6 +9,9 @@ tags: [prompting, few-shot, chain-of-thought, description, tecnicas]
 
 # 09 — Effective prompting techniques
 
+> **Vídeo da aula (YouTube):** https://youtu.be/2YCaBqP8muw  
+> **Duração:** 15 min · **Módulo:** Deep Dive 2: Effective prompting techniques
+
 ## Objetivos da Aula
 - Entender o que é *prompt engineering* como aplicação prática da competência **Description**.
 - Aplicar **6 técnicas fundamentais** + a "arma secreta" de cocriação de prompts.
@@ -44,6 +47,20 @@ flowchart TD
     PT --> T6["6. Papel, Estilo e Tom"]
     PT --> SW["Arma Secreta: Meta-prompting + Reset quando travar"]
 ```
+
+## Questões Simuladas (Baseadas na Transcrição)
+
+1. **Por que pedir à IA que "pense antes de responder" aumenta a qualidade do resultado em tarefas complexas?**
+   - A) Porque explica o raciocínio *antes* de gerar a resposta final, permitindo explorar restrições e alternativas em vez de tentar justificar um erro depois.
+   - B) Porque aumenta permanentemente a janela de contexto.
+   - C) Porque substitui a necessidade de verificar fatos (*Diligence*).
+   > **Resposta:** **A**. Pensar antes de agir melhora a geração; justificar depois apenas racionaliza a resposta já escrita.
+
+2. **Qual técnica é conhecida tecnicamente como *few-shot prompting*?**
+   - A) Dar à IA uma lista de restrições de tamanho em palavras.
+   - B) Mostrar exemplos concretos do formato/estilo de entrada e saída esperado.
+   - C) Reiniciar a conversa quando ela sai dos trilhos.
+   > **Resposta:** **B**. *Few-shot* consiste em fornecer *n* exemplos representativos para o modelo emular o padrão.
 
 ## Conexões Obsidian
 - Anterior: [[08-A-Closer-Look-at-Description]]
