@@ -36,3 +36,19 @@ Estrutura de declaração transparente recomendada:
 - Quais sistemas de IA foram usados e por quê (*Creation*).
 - Como a IA contribuiu no processo e divulgação clara ao público (*Transparency*).
 - Qual revisão/verificação humana foi feita e afirmação explícita de responsabilidade integral do autor pelo conteúdo final (*Deployment*).
+
+## Mapa Conceitual da Aula
+```mermaid
+flowchart TD
+    DIL["Diligence (Ética & Segurança)"] --> CR["1. Creation Diligence<br/>Sistema, privacidade e políticas"]
+    DIL --> TR["2. Transparency Diligence<br/>Divulgar papel da IA"]
+    DIL --> DP["3. Deployment Diligence<br/>Checar fatos e assumir autoria"]
+    CR --> ST["Diligence Statement"]
+    TR --> ST
+    DP --> ST
+```
+
+## Conexões Obsidian
+- Anterior: [[11-The-Description-Discernment-Loop]]
+- Próxima: [[13-Conclusion]]
+- Relacionadas: [[03-The-4D-Framework]], [[05-Capabilities-and-Limitations]]
