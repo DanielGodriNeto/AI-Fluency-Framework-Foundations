@@ -9,6 +9,9 @@ tags: [ai-fluency, 4d-framework, delegation, description, discernment, diligence
 
 # 03 — The 4D Framework
 
+> **Vídeo da aula (YouTube):** https://youtu.be/W4Ua6XFfX9w  
+> **Duração:** 45 min (vídeo de 5 min + exercícios aplicados) · **Módulo:** The AI Fluency Framework
+
 ## Objetivos da Aula
 - Explicar a estrutura do **AI Fluency Framework** e suas quatro competências centrais (**The 4 Ds**).
 
@@ -33,6 +36,20 @@ flowchart LR
     D2 <-->|Loop contínuo| D3["3. Discernment<br/>Avaliação crítica"]
     D3 --> D4["4. Diligence<br/>Ética, segurança e autoria"]
 ```
+
+## Questões Simuladas (Baseadas na Transcrição)
+
+1. **Quais são exatamente as quatro competências do 4D Framework?**
+   - A) Data, Design, Deployment, Documentation.
+   - B) Delegation, Description, Discernment, Diligence.
+   - C) Direction, Discovery, Development, Delivery.
+   > **Resposta:** **B**. *Delegation, Description, Discernment, Diligence*.
+
+2. **Quais dois Ds formam o ciclo contínuo mais frequente no uso diário da IA?**
+   - A) Delegation e Diligence.
+   - B) Description e Discernment.
+   - C) Automation e Agency.
+   > **Resposta:** **B**. Descrevemos o que precisamos (*Description*), avaliamos criticamente a resposta (*Discernment*) e refinamos o pedido.
 
 ## Conexões Obsidian
 - Anterior: [[02-Why-Do-We-Need-AI-Fluency]]
