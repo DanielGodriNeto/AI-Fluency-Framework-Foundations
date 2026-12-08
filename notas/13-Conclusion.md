@@ -9,6 +9,9 @@ tags: [ai-fluency, conclusao, 4d-framework, consolidacao]
 
 # 13 — Conclusion
 
+> **Vídeo da aula (YouTube):** https://youtu.be/ytEN_iAk09c  
+> **Duração:** 30 min (vídeo de 6 min + reflexão e atividades finais) · **Módulo:** Conclusion & badge
+
 ## Objetivos da Aula
 - Consolidar os aprendizados do **AI Fluency Framework**.
 - Conectar as quatro competências ao desenvolvimento contínuo conforme a tecnologia evolui.
@@ -34,6 +37,14 @@ flowchart LR
     F --> M["Automation · Augmentation · Agency"]
     M --> R["Colaboração Efetiva, Eficiente, Ética e Segura"]
 ```
+
+## Questões Simuladas (Baseadas na Transcrição)
+
+1. **Qual frase resume corretamente a relação entre expertise humana e os 4Ds na conclusão do curso?**
+   - A) Quanto mais avançada a IA fica, menos o humano precisa entender do próprio domínio.
+   - B) Sua expertise e julgamento continuam sendo a base para delegar bem, descrever com precisão, discernir qualidade e assumir diligência.
+   - C) Os 4Ds só se aplicam ao modo *Automation*.
+   > **Resposta:** **B**. Os 4Ds amplificam a expertise humana e valem para *Automation*, *Augmentation* e *Agency*.
 
 ## Conexões Obsidian
 - Anterior: [[12-A-Closer-Look-at-Diligence]]
