@@ -26,3 +26,18 @@ tags: [description, discernment, feedback-loop, pratica]
    - **Discernir** criticamente (*Product + Process + Performance Discernment*).
    - **Refinar** com feedback específico até atingir a barra de qualidade.
    - **Integrar julgamento e expertise humana:** decidir o que manter, editar ou descartar e assumir responsabilidade pelo resultado final.
+
+## Mapa Conceitual da Aula
+```mermaid
+flowchart LR
+    P["Plano de Delegação"] --> D["Description<br/>(Product + Process + Performance)"]
+    D --> E["Execução da IA"]
+    E --> C["Discernment<br/>(Product + Process + Performance)"]
+    C -->|Refinar| D
+    C -->|Aprovado| H["Integração Humana & Autoria Final"]
+```
+
+## Conexões Obsidian
+- Anterior: [[10-A-Closer-Look-at-Discernment]]
+- Próxima: [[12-A-Closer-Look-at-Diligence]]
+- Base do projeto: [[07-Project-Planning-and-Delegation]]
