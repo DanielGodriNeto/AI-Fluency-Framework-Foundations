@@ -9,6 +9,9 @@ tags: [description, discernment, feedback-loop, pratica]
 
 # 11 — The Description-Discernment loop
 
+> **Formato:** Exercício prático guiado (sem vídeo)  
+> **Duração:** 10 min (roteiro) + execução no projeto · **Módulo:** The Description-Discernment loop
+
 ## Objetivos da Aula
 - Aplicar **Description** e **Discernment** ao projeto planejado na aula [[07-Project-Planning-and-Delegation]].
 - Conduzir ciclos produtivos de refinamento (*Description–Discernment loops*) até alcançar resultados superiores ao que humano ou IA fariam isoladamente.
@@ -36,6 +39,14 @@ flowchart LR
     C -->|Refinar| D
     C -->|Aprovado| H["Integração Humana & Autoria Final"]
 ```
+
+## Questões Simuladas
+
+1. **Qual é o papel final do humano ao concluir cada ciclo do *Description-Discernment loop*?**
+   - A) Aceitar automaticamente a terceira resposta gerada pelo modelo.
+   - B) Integrar sua própria expertise, decidir o que manter/modificar/descartar e assumir responsabilidade pelo entregável final.
+   - C) Desativar as restrições de saída para acelerar o processo.
+   > **Resposta:** **B**. A fluência mantém o humano no comando editorial e estratégico durante todo o loop.
 
 ## Conexões Obsidian
 - Anterior: [[10-A-Closer-Look-at-Discernment]]
