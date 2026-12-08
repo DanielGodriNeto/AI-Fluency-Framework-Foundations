@@ -9,6 +9,9 @@ tags: [delegation, project-planning, workflow, pratica]
 
 # 07 — Project planning and Delegation
 
+> **Formato:** Exercício prático guiado (sem vídeo)  
+> **Duração:** 3 min (leitura) + ~1 h de execução de projeto · **Módulo:** Delegation
+
 ## Objetivos da Aula
 - Aplicar o conceito de **Delegation** a um projeto real multi-etapas que servirá de laboratório vivo para o restante do curso (*Description*, *Discernment* e *Diligence*).
 
@@ -36,6 +39,14 @@ flowchart LR
     S2 --> S3["3. Quebra em Macro-tarefas"]
     S3 --> S4["4. Mapa de Delegação<br/>Humano vs. IA vs. Misto"]
 ```
+
+## Questões Simuladas
+
+1. **Qual é o objetivo central de pedir ao modelo que faça perguntas antes de iniciar o plano do projeto?**
+   - A) Gastar tokens da janela de contexto propositalmente.
+   - B) Refinar o *Problem Awareness* — explicitar visão, critérios de sucesso e premissas ocultas antes de delegar tarefas.
+   - C) Substituir a etapa de *Diligence*.
+   > **Resposta:** **B**. Um diálogo socrático inicial esclarece o objetivo e evita delegar a tarefa errada.
 
 ## Conexões Obsidian
 - Anterior: [[06-A-Closer-Look-at-Delegation]]
