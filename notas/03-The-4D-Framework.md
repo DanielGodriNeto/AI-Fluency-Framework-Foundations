@@ -25,3 +25,16 @@ A aula propõe aplicar os 4Ds em um de três cenários práticos:
 - **Projeto de Comunicação:** série de e-mails para campanha de marketing.
 - **Projeto de Pesquisa:** análise de grande conjunto de dados para artigo.
 - **Projeto Criativo:** desenvolvimento de conceitos de personagens para uma história.
+
+## Mapa Conceitual da Aula
+```mermaid
+flowchart LR
+    D1["1. Delegation<br/>Quem faz o quê?"] --> D2["2. Description<br/>Como comunicar?"]
+    D2 <-->|Loop contínuo| D3["3. Discernment<br/>Avaliação crítica"]
+    D3 --> D4["4. Diligence<br/>Ética, segurança e autoria"]
+```
+
+## Conexões Obsidian
+- Anterior: [[02-Why-Do-We-Need-AI-Fluency]]
+- Próxima: [[04-Generative-AI-Fundamentals]]
+- Aprofundamentos: [[06-A-Closer-Look-at-Delegation]], [[08-A-Closer-Look-at-Description]], [[10-A-Closer-Look-at-Discernment]], [[12-A-Closer-Look-at-Diligence]]
