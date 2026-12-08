@@ -9,6 +9,9 @@ tags: [generative-ai, capabilities, limitations, hallucinations, rag, non-determ
 
 # 05 — Capabilities & limitations
 
+> **Vídeo da aula (YouTube):** https://youtu.be/W5cga7xipRI  
+> **Duração:** 9 min · **Módulo:** Deep Dive 1: What is Generative AI? (Part 1)
+
 ## Objetivos da Aula
 - Identificar as principais capacidades e limitações da IA generativa atual para embasar decisões de delegação e verificação.
 
@@ -41,6 +44,20 @@ flowchart TD
     CAP --> COMP["Humano (Julgamento/Ética) + IA (Escala/Velocidade)"]
     MIT --> COMP
 ```
+
+## Questões Simuladas (Baseadas na Transcrição)
+
+1. **Por que um LLM pode produzir "alucinações" (informações falsas apresentadas com confiança)?**
+   - A) Porque o usuário ativou o modo offline do navegador.
+   - B) Porque ele gera texto por padrões estatísticos de linguagem, não recuperando fatos verificados de um banco de verdades.
+   - C) Porque a `temperature` é sempre igual a zero.
+   > **Resposta:** **B**. A geração probabilística prioriza coerência linguística sobre verificação factual.
+
+2. **Qual técnica conecta LLMs a bases de conhecimento e documentos externos para reduzir lacunas de dados?**
+   - A) FIFO Context Drop.
+   - B) Retrieval-Augmented Generation (RAG).
+   - C) Pre-training Replay.
+   > **Resposta:** **B**. RAG conecta o modelo a fontes de dados externas atualizadas ou privadas.
 
 ## Conexões Obsidian
 - Anterior: [[04-Generative-AI-Fundamentals]]
