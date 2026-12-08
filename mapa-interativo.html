@@ -173,6 +173,29 @@
     </div>
   </section>
 
+  <!-- TAB 3: QUIZ -->
+  <section id="quiz" class="view">
+    <div class="panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;">Quiz Oficial (10) + Simulado (15)</h2>
+          <span class="pill teal">Acertos: <b id="q-score">0</b>/25</span>
+          <span class="pill acc" id="exam-timer" style="display:none;">Prova: 08:00</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-sm active" onclick="startTimedExam()">Modo Prova Cronometrada (8 min)</button>
+          <button class="btn-sm" onclick="resetQuiz()">Limpar Respostas</button>
+        </div>
+      </div>
+      <div id="q-filters" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+        <button class="btn-sm active" data-f="all" onclick="renderQuiz('all',this)">Todas (25)</button>
+        <button class="btn-sm" data-f="official" onclick="renderQuiz('official',this)">Só Oficiais (10)</button>
+        <button class="btn-sm" data-f="sim" onclick="renderQuiz('sim',this)">Só Simuladas (15)</button>
+        <button class="btn-sm" data-f="wrong" onclick="renderQuiz('wrong',this)">Só o que errei</button>
+      </div>
+      <div id="q-list"></div>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -322,6 +345,90 @@ window.copyOut = () => {
 };
 buildPrompt();
 
+// Quiz (10 official + 15 simulated)
+const QUIZ = [
+  {cat:"official",q:"[Oficial 01] Which of the following best describes 'Transparency Diligence' within the Diligence competency?",opts:["Ensuring AI outputs are technically accurate","Being open and honest about AI's role in your work with those who need to know","Choosing the most advanced AI system available","Making AI work as fast as possible"],ans:1,why:"Transparency Diligence trata de divulgar com honestidade o papel da IA a quem precisa saber."},
+  {cat:"official",q:"[Oficial 02] The four core competencies in the AI Fluency Framework are known as 'The 4 Ds.' Which lists all four correctly?",opts:["Data, Delegation, Discernment, Documentation","Delegation, Description, Discernment, Diligence","Direction, Description, Decision-making, Diligence","Design, Description, Development, Deployment"],ans:1,why:"Os 4Ds oficiais são Delegation, Description, Discernment e Diligence."},
+  {cat:"official",q:"[Oficial 03] Which competency involves critically evaluating AI outputs, processes, and behaviors to ensure quality and appropriateness?",opts:["Delegation","Discernment","Description","Diligence"],ans:1,why:"Discernment é o controle de qualidade sobre Product, Process e Performance."},
+  {cat:"official",q:"[Oficial 04] Which best describes 'Product Description' within the Description competency?",opts:["Taking responsibility for AI-generated content accuracy","Explaining which AI platform to use for a task","Clearly defining what you want the AI to create or provide","Evaluating whether AI outputs meet your requirements"],ans:2,why:"Product Description define o entregável esperado (o quê, formato, público, estilo)."},
+  {cat:"official",q:"[Oficial 05] According to the AI Fluency Framework, what does AI Fluency mean?",opts:["The ability to work with AI effectively, efficiently, ethically, and safely","Becoming a technical expert in AI development","Using AI to automate all possible tasks","Memorizing the best prompts for different AI tools"],ans:0,why:"Os 4 eixos: effectively, efficiently, ethically, and safely."},
+  {cat:"official",q:"[Oficial 06] Which best describes 'Process Discernment' within the Discernment competency?",opts:["Deciding which AI system to use for a task","Assessing whether the AI's reasoning process and problem solving approach is effective","Judging the final quality of AI-generated content","Ensuring transparency about AI involvement in your work"],ans:1,why:"Process Discernment avalia como a IA raciocinou até chegar à resposta."},
+  {cat:"official",q:"[Oficial 07] Which competency focuses primarily on deciding what work should be done by AI versus what should be handled by humans?",opts:["Diligence","Discernment","Delegation","Description"],ans:2,why:"Delegation decide a divisão estratégica entre humano e IA."},
+  {cat:"official",q:"[Oficial 08] Which best describes 'Problem Awareness' within the Delegation competency?",opts:["Evaluating the quality of AI outputs","Knowing how to write effective prompts","Clearly defining your goals and understanding what work is needed before involving AI","Understanding which AI platform to use"],ans:2,why:"Problem Awareness vem antes da IA: ter clareza da meta e do trabalho envolvido."},
+  {cat:"official",q:"[Oficial 09] Which competency focuses on communicating clearly with AI systems about what you want, how you want it done, and how you want to interact?",opts:["Diligence","Delegation","Description","Discernment"],ans:2,why:"Description cobre Product (o quê), Process (como fazer) e Performance (como interagir)."},
+  {cat:"official",q:"[Oficial 10] According to the framework, what is the primary focus of the Diligence competency?",opts:["Writing better prompts for AI systems","Evaluating the quality of AI outputs","Making AI work faster and more efficiently","Responsible AI use, transparency, and accountability"],ans:3,why:"Diligence cobre Creation, Transparency e Deployment para uso ético e seguro."},
+  {cat:"sim",q:"[Simulada · Aula 02] No modo Agency, qual analogia descreve melhor o papel humano?",opts:["Roteirista escrevendo cada palavra exata","Diretor definindo visão, conhecimento e padrões de comportamento","Revisor passivo após a conclusão"],ans:1,why:"Em Agency você atua como diretor estabelecendo regras e limites para atuação autônoma."},
+  {cat:"sim",q:"[Simulada · Aula 02] Quando o modo Augmentation brilha mais que Automation?",opts:["Quando o problema é aberto, exploratório e exige diálogo criativo/analítico","Quando há apenas uma formatação repetitiva simples","Quando não queremos revisar nenhuma saída"],ans:0,why:"Augmentation usa a IA como parceira de raciocínio em problemas sem caminho óbvio."},
+  {cat:"sim",q:"[Simulada · Aula 04] Quais 3 avanços convergentes habilitaram os LLMs modernos e as Scaling Laws?",opts:["Transformer (2017), dados digitais em massa e poder computacional (GPUs/TPUs)","Apenas regras manuais de gramática","Bancos SQL com respostas pré-escritas"],ans:0,why:"Arquitetura Transformer + escala de dados + compute geraram capacidades emergentes."},
+  {cat:"sim",q:"[Simulada · Aula 04] O que é a Context Window de um LLM?",opts:["Memória de trabalho na sessão atual (prompts, respostas e arquivos anexados)","Armazenamento permanente na nuvem entre contas","Lista de sites bloqueados no navegador"],ans:0,why:"Sem ferramentas externas, o modelo só considera o que cabe na janela de contexto."},
+  {cat:"sim",q:"[Simulada · Aula 05] Por que LLMs podem alucinar com aparência confiante?",opts:["Porque geram texto prevendo continuações estatísticas plausíveis, não consultando verdades verificadas","Porque sempre ignoram o prompt do usuário","Porque a GPU está superaquecida"],ans:0,why:"A geração probabilística prioriza fluência linguística sobre verificação factual."},
+  {cat:"sim",q:"[Simulada · Aula 05] Qual parâmetro ajusta o grau de aleatoriedade (não-determinismo) na geração?",opts:["Temperature","Bandwidth","Clock speed"],ans:0,why:"Temperature controla a variabilidade probabilística das respostas."},
+  {cat:"sim",q:"[Simulada · Aula 05] O que é RAG (Retrieval-Augmented Generation)?",opts:["Conectar o modelo a bases de dados/documentos externos atualizados antes de responder","Apagar a primeira mensagem da janela FIFO","Desativar a etapa de fine-tuning"],ans:0,why:"RAG reduz lacunas de Knowledge Cutoff e falta de acesso a dados privados."},
+  {cat:"sim",q:"[Simulada · Aula 06] Diferença entre Platform Awareness e Task Delegation?",opts:["Platform = conhecer forças/limites dos sistemas de IA; Task = dividir trabalho entre humano e IA","São termos idênticos para escolher planos pagos","Task Delegation ocorre antes de entender o problema"],ans:0,why:"Primeiro entende o problema e a plataforma, depois distribui tarefas."},
+  {cat:"sim",q:"[Simulada · Aula 08] Diferença entre Process Description e Performance Description?",opts:["Process guia o método/passos da tarefa; Performance define como a IA interage com você","Performance mede apenas tempo de resposta","Process só serve para código"],ans:0,why:"Process = método de resolução; Performance = postura comunicativa (concisa, crítica, etc.)."},
+  {cat:"sim",q:"[Simulada · Aula 09] Por que pedir à IA que pense antes de responder melhora o resultado?",opts:["Porque estruturar fatores e restrições antes molda a geração final em vez de apenas racionalizar depois","Porque amplia permanentemente o knowledge cutoff","Porque dispensa exemplos few-shot"],ans:0,why:"Pensar antes da resposta eleva qualidade e expõe falhas de raciocínio cedo."},
+  {cat:"sim",q:"[Simulada · Aula 09] Qual é a 'arma secreta' do prompting ensinada na Aula 09?",opts:["Pedir à própria IA ajuda para redigir ou melhorar seu prompt (meta-prompting)","Repetir a mesma frase 5 vezes em maiúsculas","Nunca reiniciar uma conversa que saiu dos trilhos"],ans:0,why:"Explicar o objetivo e pedir ao modelo para ajudar a estruturar o prompt acelera muito o refinamento."},
+  {cat:"sim",q:"[Simulada · Aula 10] Quando a IA reinsere ideias que você já rejeitou em rodadas anteriores, qual discernimento detectou?",opts:["Process Discernment","Creation Diligence","Platform Awareness"],ans:0,why:"Process Discernment monitora desvios, loops circulares e falhas no caminho de raciocínio."},
+  {cat:"sim",q:"[Simulada · Aula 10] A IA está fazendo perguntas demais quando você pediu objetividade. Qual pilar avalia isso?",opts:["Performance Discernment","Product Description","Deployment Diligence"],ans:0,why:"Performance Discernment julga quão produtiva está sendo a dinâmica de comunicação."},
+  {cat:"sim",q:"[Simulada · Aula 12] Antes de colar dados confidenciais de clientes no chat, qual pilar da Diligence você aplica?",opts:["Creation Diligence","Transparency Diligence","Product Discernment"],ans:0,why:"Creation Diligence avalia escolha da ferramenta, privacidade, propriedade de dados e políticas."},
+  {cat:"sim",q:"[Simulada · Aula 12] Um jornalista revisa todos os fatos e assume autoria de matéria rascunhada com IA. Isso é:",opts:["Deployment Diligence","Process Description","Automation Mode"],ans:0,why:"Deployment Diligence é verificar precisão/vieses/direitos e assumir responsabilidade pelo que publica."}
+];
+
+let saved = JSON.parse(localStorage.getItem('aif_quiz_v1') || '{}');
+let curFilter = 'all';
+function updateScore() {
+  const hits = Object.entries(saved).filter(([i, o]) => QUIZ[i] && QUIZ[i].ans === o).length;
+  document.getElementById('q-score').textContent = hits;
+}
+window.renderQuiz = (filter, btn) => {
+  curFilter = filter;
+  if (btn) {
+    document.querySelectorAll('#q-filters .btn-sm').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const html = QUIZ.map((item, idx) => {
+    const picked = saved[idx];
+    if (filter === 'official' && item.cat !== 'official') return '';
+    if (filter === 'sim' && item.cat !== 'sim') return '';
+    if (filter === 'wrong' && (picked === undefined || picked === item.ans)) return '';
+    return `<div class="q-card"><b>${idx + 1}. ${item.q}</b>
+      ${item.opts.map((o, oi) => {
+        const cls = picked === oi ? (oi === item.ans ? 'opt correct' : 'opt wrong') : 'opt';
+        return `<button class="${cls}" onclick="ansQ(${idx},${oi})">${o}</button>`;
+      }).join('')}
+      <div class="rationale ${picked !== undefined ? 'show' : ''}">${item.why}</div></div>`;
+  }).join('');
+  document.getElementById('q-list').innerHTML = html || '<p class="lead">Nenhuma questão errada para revisar — parabéns!</p>';
+  updateScore();
+};
+window.ansQ = (idx, oi) => {
+  if (saved[idx] !== undefined && curFilter !== 'wrong') return;
+  saved[idx] = oi;
+  localStorage.setItem('aif_quiz_v1', JSON.stringify(saved));
+  renderQuiz(curFilter);
+};
+window.resetQuiz = () => {
+  saved = {};
+  localStorage.removeItem('aif_quiz_v1');
+  renderQuiz('all', document.querySelector('#q-filters [data-f="all"]'));
+};
+let examInterval = null;
+window.startTimedExam = () => {
+  if (examInterval) clearInterval(examInterval);
+  let secs = 480;
+  const el = document.getElementById('exam-timer');
+  el.style.display = 'inline-block';
+  const tick = () => {
+    const m = String(Math.floor(secs / 60)).padStart(2, '0');
+    const s = String(secs % 60).padStart(2, '0');
+    el.textContent = `Prova: ${m}:${s}`;
+    if (secs-- <= 0) { clearInterval(examInterval); el.textContent = 'Tempo esgotado!'; }
+  };
+  tick();
+  examInterval = setInterval(tick, 1000);
+  resetQuiz();
+};
+renderQuiz('all');
 </script>
 </body>
 </html>
