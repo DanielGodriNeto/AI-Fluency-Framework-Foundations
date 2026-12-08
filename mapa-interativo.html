@@ -209,6 +209,26 @@
         <div id="te-hits"></div>
       </div>
     </section>
+
+    <section id="v-quiz" class="view">
+      <div class="cell c-12">
+        <div class="coord"><span>EXAM.05 // QUIZ OFICIAL (10) + SIMULADO (15)</span><span id="exam-timer">PROVA: 08:00</span></div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:14px;">
+          <div class="seg" id="q-filters">
+            <button class="on" data-f="all" onclick="renderQuiz('all',this)">TODAS (25)</button>
+            <button data-f="official" onclick="renderQuiz('official',this)">OFICIAIS (10)</button>
+            <button data-f="sim" onclick="renderQuiz('sim',this)">SIMULADAS (15)</button>
+            <button data-f="wrong" onclick="renderQuiz('wrong',this)">SÓ O QUE ERREI</button>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="badge-te">ACERTOS: <b id="q-score">0</b>/25</span>
+            <button class="btn-te on" onclick="startTimedExam()">PROVA 8 MIN</button>
+            <button class="btn-te" onclick="resetQuiz()">LIMPAR</button>
+          </div>
+        </div>
+        <div id="q-list"></div>
+      </div>
+    </section>
 </main>
 <script>
 
@@ -371,6 +391,75 @@ window.searchTE = () => {
   }).join('') || '<p>Nenhum trecho encontrado.</p>';
 };
 searchTE();
+
+const QUIZ = [
+  {cat:"official",q:"[Oficial 01] Which best describes 'Transparency Diligence'?",opts:["Ensuring AI outputs are technically accurate","Being open and honest about AI's role in your work with those who need to know","Choosing the most advanced AI system","Making AI work faster"],ans:1,why:"Divulgar com honestidade o papel da IA a quem precisa saber."},
+  {cat:"official",q:"[Oficial 02] Which lists all four '4 Ds' correctly?",opts:["Data, Delegation, Discernment, Documentation","Delegation, Description, Discernment, Diligence","Direction, Description, Decision-making, Diligence","Design, Description, Development, Deployment"],ans:1,why:"Delegation, Description, Discernment, Diligence."},
+  {cat:"official",q:"[Oficial 03] Which competency evaluates AI outputs, processes, and behaviors?",opts:["Delegation","Discernment","Description","Diligence"],ans:1,why:"Discernment = controle de qualidade humano."},
+  {cat:"official",q:"[Oficial 04] Which best describes 'Product Description'?",opts:["Taking responsibility for accuracy","Explaining which AI platform to use","Clearly defining what you want the AI to create or provide","Evaluating outputs"],ans:2,why:"Define entregável, formato, público e estilo."},
+  {cat:"official",q:"[Oficial 05] What does AI Fluency mean?",opts:["Work with AI effectively, efficiently, ethically, and safely","Become a technical ML expert","Automate all tasks","Memorize prompts"],ans:0,why:"Efetiva, eficiente, ética e segura."},
+  {cat:"official",q:"[Oficial 06] Which best describes 'Process Discernment'?",opts:["Picking which AI system to use","Assessing whether the AI's reasoning process is effective","Judging final content only","Ensuring transparency"],ans:1,why:"Avalia o raciocínio e caminho usado pela IA."},
+  {cat:"official",q:"[Oficial 07] Which competency decides what work goes to AI vs. humans?",opts:["Diligence","Discernment","Delegation","Description"],ans:2,why:"Delegation divide trabalho entre humano e IA."},
+  {cat:"official",q:"[Oficial 08] Which describes 'Problem Awareness' in Delegation?",opts:["Evaluating outputs","Writing prompts","Clearly defining goals and work needed before involving AI","Knowing AI platforms"],ans:2,why:"Clareza da meta antes de acionar a IA."},
+  {cat:"official",q:"[Oficial 09] Which focuses on communicating what you want, how it's done, and how to interact?",opts:["Diligence","Delegation","Description","Discernment"],ans:2,why:"Description = Product + Process + Performance."},
+  {cat:"official",q:"[Oficial 10] Primary focus of Diligence?",opts:["Writing better prompts","Evaluating quality","Working faster","Responsible AI use, transparency, and accountability"],ans:3,why:"Ética, privacidade, transparência e autoria."},
+  {cat:"sim",q:"[Sim 01 · Aula 02] Analogia do humano no modo Agency?",opts:["Roteirista exato","Diretor definindo visão e regras","Espectador passivo"],ans:1,why:"Diretor estabelece limites e comportamento autônomo."},
+  {cat:"sim",q:"[Sim 02 · Aula 02] Quando Augmentation supera Automation?",opts:["Problemas abertos que pedem diálogo criativo/analítico","Tarefas mecânicas idênticas","Quando não há revisão"],ans:0,why:"IA atua como parceira de raciocínio."},
+  {cat:"sim",q:"[Sim 03 · Aula 04] 3 avanços das Scaling Laws?",opts:["Transformer (2017) + dados digitais + compute","Apenas SQL","Regras manuais"],ans:0,why:"Arquitetura + escala de dados + GPUs/TPUs."},
+  {cat:"sim",q:"[Sim 04 · Aula 04] O que é Context Window?",opts:["Memória de trabalho da sessão atual","Banco permanente na nuvem","Filtro de rede"],ans:0,why:"Limita tudo o que cabe na interação atual."},
+  {cat:"sim",q:"[Sim 05 · Aula 05] Por que ocorrem alucinações?",opts:["Geração probabilística por padrões linguísticos sem checar verdades","Erro de teclado","GPU quente"],ans:0,why:"Predição estatística ≠ consulta factual."},
+  {cat:"sim",q:"[Sim 06 · Aula 05] Parâmetro de aleatoriedade?",opts:["Temperature","Bandwidth","Clock"],ans:0,why:"Temperature regula o não-determinismo."},
+  {cat:"sim",q:"[Sim 07 · Aula 05] O que é RAG?",opts:["Conectar o LLM a dados externos antes de gerar","Apagar contexto FIFO","Desligar fine-tuning"],ans:0,why:"Retrieval-Augmented Generation supre cutoff e dados privados."},
+  {cat:"sim",q:"[Sim 08 · Aula 06] Platform Awareness vs. Task Delegation?",opts:["Conhecer sistemas vs. dividir o trabalho","São iguais","Acontecem sem meta"],ans:0,why:"Entende plataforma, depois divide tarefas."},
+  {cat:"sim",q:"[Sim 09 · Aula 08] Process vs. Performance Description?",opts:["Método da tarefa vs. estilo de interação com você","Velocidade da CPU","Só vale para código"],ans:0,why:"Process = passos; Performance = postura."},
+  {cat:"sim",q:"[Sim 10 · Aula 09] Por que pedir para pensar antes?",opts:["Explorar restrições antes molda a resposta final","Aumenta o cutoff","Dispensa validação"],ans:0,why:"Pensar antes evita racionalizar erro depois."},
+  {cat:"sim",q:"[Sim 11 · Aula 09] Qual a arma secreta do prompting?",opts:["Pedir à IA para melhorar seu prompt (meta-prompting)","Escrever tudo em CAPS","Nunca resetar chat"],ans:0,why:"Meta-prompting acelera estruturação."},
+  {cat:"sim",q:"[Sim 12 · Aula 10] IA reinseriu ideia rejeitada. Qual discernimento pega?",opts:["Process Discernment","Creation Diligence","Platform Awareness"],ans:0,why:"Monitora desvios e loops no processo."},
+  {cat:"sim",q:"[Sim 13 · Aula 10] IA faz perguntas demais. Qual pilar avalia?",opts:["Performance Discernment","Product Description","Deployment Diligence"],ans:0,why:"Julga a dinâmica comunicativa."},
+  {cat:"sim",q:"[Sim 14 · Aula 12] Antes de enviar .env/tokens para nuvem:",opts:["Creation Diligence","Transparency Diligence","Product Discernment"],ans:0,why:"Avalia privacidade, risco e escolha do sistema."},
+  {cat:"sim",q:"[Sim 15 · Aula 12] Revisar fatos antes de publicar matéria:",opts:["Deployment Diligence","Process Description","Automation"],ans:0,why:"Assumir responsabilidade verificada pelo produto final."}
+];
+let saved = JSON.parse(localStorage.getItem('aif_quiz_v2') || '{}');
+let curFilter = 'all';
+window.renderQuiz = (filter, btn) => {
+  curFilter = filter;
+  if (btn) {
+    document.querySelectorAll('#q-filters button').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+  }
+  const el = document.getElementById('q-list');
+  if (!el) return;
+  const html = QUIZ.map((item, idx) => {
+    const picked = saved[idx];
+    if (filter === 'official' && item.cat !== 'official') return '';
+    if (filter === 'sim' && item.cat !== 'sim') return '';
+    if (filter === 'wrong' && (picked === undefined || picked === item.ans)) return '';
+    return `<div class="q-card"><b>${idx+1}. ${item.q}</b>
+      ${item.opts.map((o, oi) => `<button class="opt ${picked===oi?(oi===item.ans?'correct':'wrong'):''}" onclick="ansQ(${idx},${oi})">${o}</button>`).join('')}
+      <div class="rationale ${picked!==undefined?'show':''}">${item.why}</div></div>`;
+  }).join('');
+  el.innerHTML = html || '<p>Nenhuma questão errada para revisar!</p>';
+  document.getElementById('q-score').textContent = Object.entries(saved).filter(([i,o]) => QUIZ[i] && QUIZ[i].ans === o).length;
+};
+window.ansQ = (idx, oi) => {
+  if (saved[idx] !== undefined && curFilter !== 'wrong') return;
+  saved[idx] = oi;
+  localStorage.setItem('aif_quiz_v2', JSON.stringify(saved));
+  renderQuiz(curFilter);
+};
+window.resetQuiz = () => { saved = {}; localStorage.removeItem('aif_quiz_v2'); renderQuiz('all', document.querySelector('#q-filters [data-f="all"]')); };
+let examInt = null;
+window.startTimedExam = () => {
+  if (examInt) clearInterval(examInt);
+  let secs = 480;
+  const tick = () => {
+    const m = String(Math.floor(secs/60)).padStart(2,'0'), s = String(secs%60).padStart(2,'0');
+    document.getElementById('exam-timer').textContent = `PROVA: ${m}:${s}`;
+    if (secs-- <= 0) { clearInterval(examInt); document.getElementById('exam-timer').textContent = 'TEMPO ESGOTADO'; }
+  };
+  tick(); examInt = setInterval(tick, 1000); resetQuiz();
+};
+renderQuiz('all');
 
 </script>
 </body>
