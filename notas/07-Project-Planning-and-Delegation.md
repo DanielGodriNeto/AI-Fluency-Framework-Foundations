@@ -28,3 +28,16 @@ tags: [delegation, project-planning, workflow, pratica]
      - O que exige força exclusivamente humana?
      - Onde a IA acelera bem e onde a **colaboração** gera o maior impacto?
    - Salvar o plano final para reutilizá-lo na aula [[11-The-Description-Discernment-Loop]].
+
+## Mapa Conceitual da Aula
+```mermaid
+flowchart LR
+    S1["1. Escolher Projeto (~1h)"] --> S2["2. Socrático com Claude<br/>(Visão & Sucesso)"]
+    S2 --> S3["3. Quebra em Macro-tarefas"]
+    S3 --> S4["4. Mapa de Delegação<br/>Humano vs. IA vs. Misto"]
+```
+
+## Conexões Obsidian
+- Anterior: [[06-A-Closer-Look-at-Delegation]]
+- Próxima: [[08-A-Closer-Look-at-Description]]
+- Continuação prática: [[11-The-Description-Discernment-Loop]]
