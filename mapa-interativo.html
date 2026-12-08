@@ -149,24 +149,47 @@ const NODES = {
   l14:{t:"14. Course Quiz Oficial",m:"Avaliação · 8 min",yt:null,note:"notas/14-Course-Quiz-Oficial.md",d:"As 10 questões oficiais do curso (aprovação >= 80%). Todas disponíveis na aba 3 para treino cronometrado.",tags:["10 Questões Oficiais","Passed"]}
 };
 
+let doneNodes = JSON.parse(localStorage.getItem('aif_done_v1') || '{}');
+let activeId = 'l01';
+
+function updateProgress() {
+  const count = Object.keys(doneNodes).filter(k => doneNodes[k]).length;
+  const pct = Math.max(8, Math.round((count / 14) * 100));
+  document.getElementById('prog-bar').style.width = pct + '%';
+  document.querySelectorAll('.node').forEach(n => {
+    n.classList.toggle('done', !!doneNodes[n.dataset.id]);
+  });
+}
 
 function showNode(id) {
+  activeId = id;
   const x = NODES[id];
   document.querySelectorAll('.node').forEach(n => n.classList.toggle('active', n.dataset.id === id));
+  const isDone = !!doneNodes[id];
   document.getElementById('node-detail').innerHTML = `
     <div class="eyebrow">${x.m}</div>
     <h3>${x.t}</h3>
     <p>${x.d}</p>
     <div style="margin:10px 0;">${x.tags.map(t => `<span class="pill teal">${t}</span>`).join('')}</div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+      ${x.yt ? `<a class="btn-sm active" href="${x.yt}" target="_blank" rel="noopener">Assistir no YouTube</a>` : '<span class="pill">Atividade sem vídeo</span>'}
       <a class="btn-sm" href="${x.note}" target="_blank">Abrir Nota Markdown</a>
+      <button class="btn-sm ${isDone ? 'ok' : ''}" onclick="toggleDone('${id}')">${isDone ? 'Revisada' : 'Marcar como revisada'}</button>
     </div>`;
 }
+window.toggleDone = (id) => {
+  doneNodes[id] = !doneNodes[id];
+  localStorage.setItem('aif_done_v1', JSON.stringify(doneNodes));
+  updateProgress();
+  showNode(id);
+};
 document.querySelectorAll('.node').forEach(n => {
   n.addEventListener('click', () => showNode(n.dataset.id));
   n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showNode(n.dataset.id); } });
 });
+updateProgress();
 showNode('l01');
+
 // Tabs
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
   document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
