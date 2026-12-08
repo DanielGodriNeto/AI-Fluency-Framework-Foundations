@@ -163,6 +163,28 @@
       </div>
       <div class="cell alt c-5" id="node-detail"></div>
     </section>
+
+    <section id="v-radar" class="view">
+      <div class="cell c-5">
+        <div class="coord"><span>VIZ.02 // RADAR 4D AO VIVO</span><span>LIVE</span></div>
+        <svg viewBox="0 0 320 250" style="width:100%;max-height:255px;display:block;">
+          <polygon points="160,34 250,124 160,214 70,124" fill="none" stroke="var(--grid)" stroke-width="1" stroke-dasharray="3,3"/>
+          <polygon points="160,69 215,124 160,179 105,124" fill="none" stroke="var(--grid)" stroke-width="0.8" opacity="0.5"/>
+          <line x1="160" y1="26" x2="160" y2="222" stroke="var(--grid)" stroke-width="1"/>
+          <line x1="62" y1="124" x2="258" y2="124" stroke="var(--grid)" stroke-width="1"/>
+          <polygon id="radar-poly" points="160,46 232,124 160,196 94,124" fill="rgba(255,77,0,0.22)" stroke="var(--orange)" stroke-width="2.5"/>
+          <text x="160" y="18" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="10" font-weight="700">DELEGATION</text>
+          <text x="264" y="128" text-anchor="start" fill="var(--ink)" font-family="JetBrains Mono" font-size="9.5" font-weight="700">DESCRIPTION</text>
+          <text x="160" y="238" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="10" font-weight="700">DISCERNMENT</text>
+          <text x="56" y="128" text-anchor="end" fill="var(--ink)" font-family="JetBrains Mono" font-size="9.5" font-weight="700">DILIGENCE</text>
+        </svg>
+        <div class="diff-line bad" id="del-alert" style="margin-top:12px;"></div>
+      </div>
+      <div class="cell alt c-7">
+        <div class="coord"><span>CTRL.02 // MATRIZ DE DELEGATION</span><span>PROJETOS REAIS</span></div>
+        <div id="te-tasks"></div>
+      </div>
+    </section>
 </main>
 <script>
 
@@ -227,6 +249,34 @@ if (localStorage.getItem('aif_theme_v2') === 'dark') {
   document.body.classList.add('dark');
   document.getElementById('theme-btn').textContent = 'LIGHT';
 }
+
+const TASKS = [
+  { name: "OCR tela c/ .env (local-ai-agent)", mode: "AGENT", sensitive: true },
+  { name: "Intent local (e5-small ONNX)", mode: "AUTO", sensitive: false },
+  { name: "Merge PR crítico (PulseHook API)", mode: "HUMAN", sensitive: false },
+  { name: "Gerar testes pytest (local-ai-agent)", mode: "AUG", sensitive: false },
+  { name: "Hipótese estatística (Overreact)", mode: "HUMAN", sensitive: false }
+];
+const MODES = ["HUMAN", "AUTO", "AUG", "AGENT"];
+window.setTask = (i, m) => { TASKS[i].mode = m; renderTasks(); };
+function renderTasks() {
+  const el = document.getElementById('te-tasks');
+  if (!el) return;
+  el.innerHTML = TASKS.map((t, i) => `
+    <div class="knob-row">
+      <span class="knob-lbl">${t.name}</span>
+      <div class="seg">${MODES.map(m => `<button class="${t.mode===m ? (t.sensitive && m==='AGENT'?'warn':'on') : ''}" onclick="setTask(${i},'${m}')">${m}</button>`).join('')}</div>
+    </div>`).join('');
+  const risks = TASKS.filter(t => t.sensitive && t.mode === "AGENT");
+  const dil = risks.length ? 35 : 94;
+  document.getElementById('radar-poly').setAttribute('points', `160,${124-86*0.9} ${160+80*0.9},124 160,${124+84*0.9} ${160-dil*0.9},124`);
+  const box = document.getElementById('del-alert');
+  box.className = risks.length ? 'diff-line bad' : 'diff-line ok';
+  box.innerHTML = risks.length
+    ? `ALERTA CREATION DILIGENCE: ${risks[0].name} em nuvem sem redação. Mascarar tokens ou rodar local.`
+    : `CREATION DILIGENCE OK: nenhum dado sensível exposto sem revisão.`;
+}
+renderTasks();
 
 </script>
 </body>
