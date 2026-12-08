@@ -32,3 +32,20 @@ tags: [prompting, few-shot, chain-of-thought, description, tecnicas]
   - Para fatos, pergunte o nível de confiança (*"How confident are you?"*).
   - **Reinicie a conversa (*reset*):** às vezes abrir um chat limpo funciona melhor do que tentar consertar um contexto contaminado.
 - **Erros comuns a evitar:** achar que a IA lê mentes, sobrecarregar um único prompt com tarefas desconexas, ser vago sobre critérios de sucesso e não dar feedback.
+
+## Mapa Conceitual da Aula
+```mermaid
+flowchart TD
+    PT["6 Técnicas de Prompting"] --> T1["1. Contexto (O quê/Por quê/Quem)"]
+    PT --> T2["2. Exemplos (Few-shot)"]
+    PT --> T3["3. Restrições de Saída"]
+    PT --> T4["4. Quebra em Passos (CoT)"]
+    PT --> T5["5. Pensar Antes de Responder"]
+    PT --> T6["6. Papel, Estilo e Tom"]
+    PT --> SW["Arma Secreta: Meta-prompting + Reset quando travar"]
+```
+
+## Conexões Obsidian
+- Anterior: [[08-A-Closer-Look-at-Description]]
+- Próxima: [[10-A-Closer-Look-at-Discernment]]
+- Relacionadas: [[CHEATSHEET-AI-Fluency]], [[11-The-Description-Discernment-Loop]]
