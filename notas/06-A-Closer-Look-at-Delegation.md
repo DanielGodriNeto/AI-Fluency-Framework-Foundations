@@ -32,3 +32,18 @@ tags: [delegation, problem-awareness, platform-awareness, task-delegation]
 
 ## Exercício da Aula
 - Escolher uma tarefa cotidiana (rascunhar e-mail, estruturar apresentação, planejar reunião) e conversar com o Claude em vai-e-vem para construir um **plano de delegação** aproveitando forças humanas e da IA.
+
+## Mapa Conceitual da Aula
+```mermaid
+flowchart TD
+    DEL["Delegation"] --> PA["1. Problem Awareness<br/>Meta e critérios antes da IA"]
+    DEL --> PLA["2. Platform Awareness<br/>Forças/limites dos sistemas"]
+    DEL --> TD["3. Task Delegation<br/>Dividir: Humano · Automation · Augmentation · Agency"]
+    PA --> TD
+    PLA --> TD
+```
+
+## Conexões Obsidian
+- Anterior: [[05-Capabilities-and-Limitations]]
+- Próxima: [[07-Project-Planning-and-Delegation]]
+- Relacionadas: [[03-The-4D-Framework]], [[02-Why-Do-We-Need-AI-Fluency]]
