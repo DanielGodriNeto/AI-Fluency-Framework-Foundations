@@ -1,0 +1,34 @@
+---
+curso: "AI Fluency: Framework and Foundations"
+modulo: "Deep Dive 2: Effective prompting techniques"
+aula: 9
+duracao_min: 15
+video: "https://youtu.be/2YCaBqP8muw"
+tags: [prompting, few-shot, chain-of-thought, description, tecnicas]
+---
+
+# 09 — Effective prompting techniques
+
+## Objetivos da Aula
+- Entender o que é *prompt engineering* como aplicação prática da competência **Description**.
+- Aplicar **6 técnicas fundamentais** + a "arma secreta" de cocriação de prompts.
+- Diagnosticar e refinar prompts quando a resposta não atende ao esperado.
+
+## Resumo da Transcrição
+*Prompt engineering* é simplesmente projetar instruções claras para sistemas de IA, unindo boa comunicação humana com explicitude extra (a IA não infere o não dito e tem *context window* limitada).
+
+### As 6 Técnicas Fundamentais de Prompting
+1. **Give context (Dar contexto):** explique *o quê*, *por quê*, *quem é você* e *como usará a resposta* (ex.: nível técnico, público, região, horizonte temporal).
+2. **Show examples (*Few-shot / n-shot prompting*):** quando o estilo é difícil de explicar em abstrato, mostre 2+ exemplos diversos de entrada → saída desejada. (Dica: tente primeiro sem exemplos; adicione se precisar calibrar padrão).
+3. **Specify output constraints (Especificar restrições de saída):** defina formato, tamanho, seções obrigatórias, linguagem de programação, paleta ou layout.
+4. **Break complex tasks into steps (*Chain-of-Thought* guiado):** liste etapas explícitas quando o método importar ou depender da sua experiência de domínio (ex.: 1. identificar top produtos → 2. comparar com trimestre anterior → 3. destacar anomalias → 4. sugerir causas).
+5. **Ask the AI to think first (Pedir para pensar antes de responder):** dê espaço para considerar fatores, restrições e abordagens *antes* de entregar a resposta final (modelos *extended thinking* fazem isso nativamente, mas pedir explicitamente ajuda em outros cenários e revela onde o raciocínio pode desviar).
+6. **Define role, style, or tone (Definir papel, estilo ou tom):** determine quem a IA representa e para quem fala (ex.: "professor de ciências explicando para uma criança de 10 anos" ou "especialista em UX revisando acessibilidade").
+
+### A "Arma Secreta" + Refinamento Iterativo
+- **Peça ajuda à própria IA para melhorar seu prompt:** explique sua meta e peça que o Claude redija ou refine o prompt ideal (*meta-prompting*).
+- **Quando a resposta falhar:**
+  - Peça 3 variações ou outro formato (ex.: tabela ou *artifact* interativo).
+  - Para fatos, pergunte o nível de confiança (*"How confident are you?"*).
+  - **Reinicie a conversa (*reset*):** às vezes abrir um chat limpo funciona melhor do que tentar consertar um contexto contaminado.
+- **Erros comuns a evitar:** achar que a IA lê mentes, sobrecarregar um único prompt com tarefas desconexas, ser vago sobre critérios de sucesso e não dar feedback.
