@@ -9,6 +9,9 @@ tags: [ai-fluency, automation, augmentation, agency]
 
 # 02 — Why do we need AI Fluency?
 
+> **Vídeo da aula (YouTube):** https://youtu.be/4szRHy_CT7s  
+> **Duração:** 7 min · **Módulo:** The AI Fluency Framework
+
 ## Objetivos da Aula
 - Entender o que significa AI Fluency e por que ela importa hoje.
 - Reconhecer os **três modos emergentes de colaboração com IA**: *Automation*, *Augmentation* e *Agency*.
@@ -38,6 +41,20 @@ flowchart TD
     M2 --> P
     M3 --> P
 ```
+
+## Questões Simuladas (Baseadas na Transcrição)
+
+1. **No modo de colaboração *Augmentation*, qual é o papel principal da IA?**
+   - A) Executar tarefas em lote sem supervisão humana.
+   - B) Atuar como parceira de pensamento e cocriação em um diálogo iterativo com o humano.
+   - C) Substituir completamente a tomada de decisão do usuário.
+   > **Resposta:** **B**. Em *Augmentation*, a IA não faz o trabalho *por* você, mas ajuda você a pensar e trabalhar melhor em problemas abertos.
+
+2. **Qual analogia o curso usa para descrever o papel humano no modo *Agency*?**
+   - A) Um roteirista ditando cada fala exata.
+   - B) Um diretor definindo visão, conhecimento e padrões de comportamento.
+   - C) Um espectador passivo.
+   > **Resposta:** **B**. Em *Agency*, você estabelece limites, conhecimento e comportamento para a IA agir de forma independente.
 
 ## Conexões Obsidian
 - Anterior: [[01-Introduction-to-AI-Fluency]]
