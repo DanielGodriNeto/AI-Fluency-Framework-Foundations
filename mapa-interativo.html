@@ -185,6 +185,22 @@
         <div id="te-tasks"></div>
       </div>
     </section>
+
+    <section id="v-diff" class="view">
+      <div class="cell c-6">
+        <div class="coord"><span>DIFF.03 // BAD PROMPT MAKEOVER (6 CENÁRIOS)</span><span>AULAS 08–09</span></div>
+        <div class="seg" id="mk-tabs" style="margin-bottom:12px;"></div>
+        <div id="mk-box"></div>
+      </div>
+      <div class="cell alt c-6">
+        <div class="coord"><span>BUILD.03 // 4D PROMPT + DILIGENCE STATEMENT</span><span>GERADOR</span></div>
+        <input class="in-te" id="f-del" oninput="buildPrompt()" placeholder="Delegation: o quê fica com você vs. IA">
+        <textarea class="in-te" id="f-desc" oninput="buildPrompt()" placeholder="Description: Product + Process + Performance"></textarea>
+        <pre class="out-te" id="prompt-out"></pre>
+        <button class="btn-te on" onclick="copyOut()">COPIAR PROMPT + DILIGENCE</button>
+        <span class="pill-te" id="copy-msg" style="display:none;">COPIADO</span>
+      </div>
+    </section>
 </main>
 <script>
 
@@ -277,6 +293,55 @@ function renderTasks() {
     : `CREATION DILIGENCE OK: nenhum dado sensível exposto sem revisão.`;
 }
 renderTasks();
+
+const MKS = [
+  { t: "01.LOGO", bad: "- Make me a logo.", ok: "+ Product: SVG minimalista slate/âmbar
++ Process: 3 conceitos geométricos antes de refinar
++ Performance: faça 2 perguntas se faltar contexto" },
+  { t: "02.TUTOR", bad: "- Explain AWS VPC.", ok: "+ Product: 4 bullets + 1 analogia para graduação CC
++ Process: não dê resposta pronta; guie passo a passo
++ Performance: <120 palavras e questione minhas premissas" },
+  { t: "03.API", bad: "- Check if my FastAPI is good.", ok: "+ Product: lista de riscos High/Med/Low
++ Process: Think First em SQLi, auth e latência
++ Performance: cético, cite linhas exatas" },
+  { t: "04.FEW-SHOT", bad: "- Rewrite technical text simpler.", ok: "+ Examples (2-shot): 'quadratic speedup' -> '2x mais rápido'
++ Product: linguagem direta sem jargão" },
+  { t: "05.DADOS", bad: "- Analyze Q3 sales.", ok: "+ Process (CoT): 1. Top produtos 2. Delta Q2 3. Anomalias 4. Causas
++ Output: tabela Markdown + 3 riscos" },
+  { t: "06.META", bad: "- Help me write something about AI.", ok: "+ Meta-prompt: Quero atingir [objetivo X]; estruture o melhor prompt para eu revisar antes de executar." }
+];
+window.showMK = (idx) => {
+  const t = document.getElementById('mk-tabs');
+  if (!t) return;
+  t.innerHTML = MKS.map((m, i) => `<button class="${i===idx?'on':''}" onclick="showMK(${i})">${m.t}</button>`).join('');
+  document.getElementById('mk-box').innerHTML = `
+    <div class="diff-line bad">${MKS[idx].bad}</div>
+    <div class="diff-line ok"><pre style="margin:0;white-space:pre-wrap;font:inherit;">${MKS[idx].ok}</pre></div>`;
+};
+showMK(0);
+
+window.buildPrompt = () => {
+  const out = document.getElementById('prompt-out');
+  if (!out) return;
+  const del = document.getElementById('f-del').value.trim() || "[Humano decide critério; IA gera rascunho]";
+  const desc = document.getElementById('f-desc').value.trim() || "[Product + Process + Performance]";
+  out.textContent = `# Delegation
+${del}
+
+# Description
+${desc}
+Think step by step before answering.
+
+# Diligence Statement
+"Co-criado com IA; fatos, lógica e segurança verificados pelo autor."`;
+};
+window.copyOut = () => {
+  navigator.clipboard.writeText(document.getElementById('prompt-out').textContent);
+  const m = document.getElementById('copy-msg');
+  m.style.display = 'inline-block';
+  setTimeout(() => { m.style.display = 'none'; }, 1600);
+};
+buildPrompt();
 
 </script>
 </body>
