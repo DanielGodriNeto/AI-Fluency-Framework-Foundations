@@ -31,3 +31,19 @@ Se **Description** é comunicar o que você quer, **Discernment** é o outro lad
 
 ## Exercício da Aula — *Expert Discernment*
 - Escolher um tema em que você tem domínio, pedir 3 explicações diferentes ao Claude e avaliá-las sob as lentes de *Product*, *Process* e *Performance Discernment*, dando feedback específico para consolidar uma versão melhor.
+
+## Mapa Conceitual da Aula
+```mermaid
+flowchart TD
+    DISC["Discernment (Controle de Qualidade)"] --> PD["Product Discernment<br/>Fatos, coerência, valor"]
+    DISC --> PRD["Process Discernment<br/>Lógica, atenção, desvios"]
+    DISC --> PFD["Performance Discernment<br/>Dinâmica da interação"]
+    PD --> FB["Feedback → Ajusta Description ou Delegation"]
+    PRD --> FB
+    PFD --> FB
+```
+
+## Conexões Obsidian
+- Anterior: [[09-Effective-Prompting-Techniques]]
+- Próxima: [[11-The-Description-Discernment-Loop]]
+- Relacionadas: [[08-A-Closer-Look-at-Description]], [[03-The-4D-Framework]]
