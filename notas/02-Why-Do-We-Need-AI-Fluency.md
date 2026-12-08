@@ -1,0 +1,29 @@
+---
+curso: "AI Fluency: Framework and Foundations"
+modulo: "The AI Fluency Framework"
+aula: 2
+duracao_min: 7
+video: "https://youtu.be/4szRHy_CT7s"
+tags: [ai-fluency, automation, augmentation, agency]
+---
+
+# 02 — Why do we need AI Fluency?
+
+## Objetivos da Aula
+- Entender o que significa AI Fluency e por que ela importa hoje.
+- Reconhecer os **três modos emergentes de colaboração com IA**: *Automation*, *Augmentation* e *Agency*.
+
+## Resumo da Transcrição
+Ter acesso a assistentes poderosos não garante saber usá-los bem nem com responsabilidade. Frustrações comuns — respostas inesperadas, dificuldade de explicar o que se quer ou dúvidas sobre privacidade dos dados — mostram a lacuna entre **ter acesso** à IA e **ser fluente** nela.
+
+AI Fluency combina habilidades práticas, conhecimento, percepção e valores para maximizar resultados sem desperdiçar tempo/energia, protegendo privacidade e segurança.
+
+### Os 3 Modos de Colaboração com IA
+| Modo | Papel da IA | Papel Humano | Quando brilha |
+| --- | --- | --- | --- |
+| **Automation** | Executa uma tarefa específica baseada em instruções | Define exatamente o resultado esperado | Quando o objetivo já é claro e bem definido (ex.: resumir texto, rascunhar e-mail, gerar imagem). |
+| **Augmentation** | Parceira criativa e de raciocínio (*thinking partner*) | Colabora em vai-e-vem refinando ideias | Problemas abertos, arquitetura, criação de personagens ou pesquisa onde a solução não é óbvia. |
+| **Agency** | Trabalha de forma independente em seu nome | Age como *diretor* (define conhecimento e regras de comportamento), não roteirista | Fluxos contínuos: triagem de e-mails urgentes, NPCs dinâmicos, atendimento interativo em site. |
+
+- Nenhum modo é intrinsecamente superior; frequentemente um mesmo projeto usa **todos os três**.
+- A IA deixa de ser apenas uma ferramenta estática para atuar como **ferramenta, meio, parceiro ou cocriador**.
