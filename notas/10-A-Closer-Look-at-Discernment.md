@@ -9,6 +9,9 @@ tags: [discernment, product-discernment, process-discernment, performance-discer
 
 # 10 — A closer look at Discernment
 
+> **Vídeo da aula (YouTube):** https://youtu.be/Y0KidGr9Z2Y  
+> **Duração:** 20 min · **Módulo:** Discernment
+
 ## Objetivos da Aula
 - Avaliar criticamente saídas, processos e comportamentos de sistemas de IA.
 - Aplicar **Product**, **Process** e **Performance Discernment** como sistema de controle de qualidade humano.
@@ -42,6 +45,20 @@ flowchart TD
     PRD --> FB
     PFD --> FB
 ```
+
+## Questões Simuladas (Baseadas na Transcrição)
+
+1. **O que melhor define "Process Discernment"?**
+   - A) Decidir qual plano pago de IA contratar.
+   - B) Avaliar se o processo de raciocínio e a abordagem de resolução de problemas da IA são eficazes (detectando falhas lógicas, desvios ou ideias rejeitadas voltando).
+   - C) Garantir transparência pública sobre o uso da IA.
+   > **Resposta:** **B**. *Process Discernment* examina o caminho e a lógica seguidos pela IA, não apenas o texto final.
+
+2. **Qual é a diferença sutil entre *Process Discernment* e *Performance Discernment*?**
+   - A) *Process* avalia o trabalho/raciocínio que a IA está fazendo; *Performance* avalia quão bem ela está interagindo e se comunicando com você durante esse trabalho.
+   - B) *Performance* mede apenas tokens por segundo.
+   - C) *Process* só se aplica antes de enviar o primeiro prompt.
+   > **Resposta:** **A**. *Process* = execução lógica do trabalho; *Performance* = qualidade da colaboração e comunicação humano-IA.
 
 ## Conexões Obsidian
 - Anterior: [[09-Effective-Prompting-Techniques]]
