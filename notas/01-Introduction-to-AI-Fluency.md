@@ -30,3 +30,19 @@ A premissa central é que o foco do curso **não é a IA apenas como tecnologia*
 ## Pontos-Chave & Prática
 - Não exige assinatura paga: todas as atividades podem ser praticadas em qualquer LLM (como a versão gratuita do Claude em `claude.ai`).
 - Os exercícios combinam vídeos curtos com prática direta em conversa com o modelo.
+
+## Mapa Conceitual da Aula
+```mermaid
+flowchart LR
+    A["Visão Antiga: IA como Corretor"] -->|Mudança de Mentalidade| B["Parceiro Criativo & Analítico"]
+    B --> C["AI Fluency: Efetiva · Eficiente · Ética · Segura"]
+    C --> D1["Delegation"]
+    C --> D2["Description"]
+    C --> D3["Discernment"]
+    C --> D4["Diligence"]
+```
+
+## Conexões Obsidian
+- Anterior: [[00-MAPA-AI-Fluency]]
+- Próxima: [[02-Why-Do-We-Need-AI-Fluency]]
+- Framework completo: [[03-The-4D-Framework]]
