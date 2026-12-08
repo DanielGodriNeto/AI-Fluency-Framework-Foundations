@@ -1,0 +1,34 @@
+Front,Back,Tags
+"Quais são os 4 adjetivos que definem AI Fluency no curso da Claude Academy?","Trabalhar com sistemas de IA de forma Efetiva, Eficiente, Ética e Segura (Effective, Efficient, Ethical, Safe).",ai-fluency fundamentos
+"Quais são as 4 competências centrais do 4D Framework?","Delegation, Description, Discernment e Diligence.",ai-fluency 4d-framework
+"Diferença entre os 3 modos de colaboração: Automation, Augmentation e Agency?","Automation: IA executa tarefa definida sob instrução. Augmentation: humano e IA pensam e cocriam juntos. Agency: IA age de forma independente dentro de regras definidas pelo humano (como um diretor).",ai-fluency modos
+"Qual analogia descreve o papel do humano no modo Agency?","Um diretor (que define visão, conhecimento e padrões de comportamento), em vez de um roteirista que dita cada fala exata.",ai-fluency agency
+"Diferença fundamental entre IA Tradicional e IA Generativa?","IA Tradicional analisa/categoriza dados existentes (ex.: spam vs. não spam). IA Generativa cria conteúdo novo (ex.: redigir um e-mail inédito).",ai-fluency genai
+"Quais 3 avanços possibilitaram os LLMs modernos e revelaram as Scaling Laws?","1) Arquitetura Transformer (2017); 2) Explosão de dados digitais; 3) Poder computacional massivo (GPUs/TPUs/clusters).",ai-fluency genai
+"O que acontece no Pre-training vs. Fine-tuning de um LLM?","Pre-training: aprende padrões estatísticos prevendo o próximo token em bilhões de textos. Fine-tuning: aprende a seguir instruções, ser útil e seguro (com feedback humano e aprendizado por reforço).",ai-fluency genai
+"O que é a Context Window de um LLM?","A memória de trabalho do modelo na interação atual (inclui prompts, respostas e arquivos). Sem ferramentas externas, o modelo não vê nada fora dela.",ai-fluency genai
+"Por que LLMs produzem alucinações?","Porque geram texto por probabilidade estatística a partir de padrões aprendidos, e não consultando fatos verificados em um banco de verdades.",ai-fluency limitacoes
+"O que é Knowledge Cutoff e como mitigá-lo?","Data limite após a qual o modelo não foi treinado e não tem conhecimento inato. Mitiga-se com ferramentas externas como Web Search e RAG.",ai-fluency limitacoes
+"O que significa não-determinismo em LLMs e qual parâmetro o controla?","Fazer a mesma pergunta duas vezes pode gerar respostas diferentes por amostragem probabilística; controlado em parte pela temperature.",ai-fluency limitacoes
+"O que é RAG (Retrieval-Augmented Generation)?","Técnica que conecta o LLM a fontes e bases de dados externas atualizadas ou privadas antes de gerar a resposta.",ai-fluency limitacoes
+"Quais são os 3 pilares da competência Delegation?","1) Problem Awareness; 2) Platform Awareness; 3) Task Delegation.",ai-fluency delegation
+"O que é Problem Awareness em Delegation?","Definir claramente objetivos, critérios de sucesso e que tipo de trabalho é necessário ANTES de envolver a IA.",ai-fluency delegation
+"O que é Platform Awareness em Delegation?","Conhecimento prático das capacidades e limitações dos diferentes sistemas/modelos de IA disponíveis.",ai-fluency delegation
+"O que é Task Delegation?","Processo estratégico de dividir o trabalho entre humano e IA (o que automatizar, cocriar, delegar a agentes ou manter exclusivamente humano).",ai-fluency delegation
+"Quais são os 3 pilares da competência Description?","1) Product Description; 2) Process Description; 3) Performance Description.",ai-fluency description
+"O que define Product Description?","Definir claramente o que você quer que a IA crie ou forneça: entregável, formato, público-alvo, tamanho e estilo.",ai-fluency description
+"Diferença entre Process Description e Performance Description?","Process guia o método/passos que a IA deve seguir na tarefa. Performance define como a IA deve se comportar na interação (concisa vs. detalhada, provocadora vs. apoiadora).",ai-fluency description
+"Quais são as 6 técnicas fundamentais de prompting do Deep Dive 2?","1) Dar contexto; 2) Mostrar exemplos (few-shot); 3) Especificar restrições de saída; 4) Quebrar tarefas em etapas; 5) Pedir para pensar antes; 6) Definir papel/estilo/tom.",ai-fluency prompting
+"Por que pedir para a IA 'pensar antes' melhora a resposta em comparação a explicar depois?","Porque explorar fatores e restrições antes da ação molda a geração da resposta final; explicar depois apenas racionaliza o que já foi escrito.",ai-fluency prompting
+"Qual é a 'arma secreta' do prompting ensinada na Aula 09?","Pedir ajuda à própria IA (meta-prompting) para escrever ou melhorar seu prompt a partir do objetivo.",ai-fluency prompting
+"Quais medidas tomar quando um prompt não entrega o esperado?","Adicionar contexto/restrições, dar exemplos, pedir 3 variações, mudar formato, perguntar nível de confiança factual ou reiniciar em conversa limpa (reset).",ai-fluency prompting
+"Quais são os 3 pilares da competência Discernment?","1) Product Discernment; 2) Process Discernment; 3) Performance Discernment.",ai-fluency discernment
+"O que é Product Discernment?","Avaliar a qualidade do entregável final da IA: precisão factual, coerência, adequação ao público/propósito e valor gerado.",ai-fluency discernment
+"O que é Process Discernment?","Avaliar o processo de raciocínio e abordagem da IA (detectando falhas lógicas, perda de foco ou reinserção de ideias já rejeitadas).",ai-fluency discernment
+"O que é Performance Discernment?","Avaliar se a postura comunicativa da IA na colaboração está produtiva (ex.: prolixa demais ou fazendo perguntas demais).",ai-fluency discernment
+"Como funciona o Description-Discernment Loop?","Ciclo contínuo de descrever necessidades (Description), avaliar criticamente produto/processo/performance (Discernment) e refinar instruções ou repensar a delegação.",ai-fluency loop
+"Quais são os 3 pilares da competência Diligence?","1) Creation Diligence; 2) Transparency Diligence; 3) Deployment Diligence.",ai-fluency diligence
+"O que é Creation Diligence?","Escolher de forma crítica e intencional qual sistema de IA usar, verificando privacidade, propriedade de dados, riscos e conformidade com políticas.",ai-fluency diligence
+"O que é Transparency Diligence?","Ser aberto e honesto sobre o papel da IA no seu trabalho com todas as partes interessadas que precisam saber.",ai-fluency diligence
+"O que é Deployment Diligence?","Assumir responsabilidade integral e informada pelos outputs compartilhados ou publicados, verificando fatos, vieses e direitos de uso.",ai-fluency diligence
+"O que deve conter um Diligence Statement?","Quais sistemas de IA foram usados (Creation), como a IA contribuiu (Transparency), e qual revisão humana + assunção de responsabilidade foi aplicada (Deployment).",ai-fluency diligence
