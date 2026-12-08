@@ -8,11 +8,13 @@ Repositório dedicado ao curso **AI Fluency: Framework and Foundations** (*Claud
 - **PDF oficial:** [claude-academy-badge-ai-fluency-framework-foundations.pdf](assets/claude-academy-badge-ai-fluency-framework-foundations.pdf)
 
 ## O Que Tem Neste Repositório
-- **[mapa-interativo.html](mapa-interativo.html)** — Aplicação interativa (*Blueprint Mono*) com grafo clicável das 13 aulas, links diretos para os **11 vídeos do YouTube**, **4D Prompt Lab & Diligence Statement Builder** e simulado de **25 questões** (10 oficiais + 15 simuladas) com **Prova Cronometrada (8 min)** e revisão *"só do que errei"*.
-- **[videos.json](videos.json)** — Índice estruturado com título, duração, nota correspondente e URL de YouTube (`https://youtu.be/...`) de todas as aulas.
+- **[mapa-interativo.html](mapa-interativo.html)** — Aplicação interativa (*Swiss / Teenage Engineering + Dark Mode*) com grafo das 13 aulas, **Radar SVG 4D**, **Matriz de Delegation**, **Bad Prompt Makeover** (6 cenários), **busca nas 11 transcrições** e simulado de **25 questões** com **Prova Cronometrada (8 min)** e revisão *"só do que errei"*.
+- **[videos.json](videos.json)** e **[transcripts.json](transcripts.json)** — Índices estruturados com links do YouTube e transcrições completas das 11 aulas em vídeo.
 - **[notas/CHEATSHEET-AI-Fluency.md](notas/CHEATSHEET-AI-Fluency.md)** — Resumo de 1 página com os 3 Modos (*Automation, Augmentation, Agency*), Framework 4D, fundamentos de LLMs e as 6 técnicas de prompting.
 - **[notas/anki-ai-fluency.csv](notas/anki-ai-fluency.csv)** — Deck de **33 flashcards** pronto para importação no Anki / Learn Harness.
 - **[notas/14-Course-Quiz-Oficial.md](notas/14-Course-Quiz-Oficial.md)** — As **10 questões oficiais** do exame final com gabarito e justificativa.
+- **[notas/15-Entrevista-Ingles-e-Projetos.md](notas/15-Entrevista-Ingles-e-Projetos.md)** — 10 perguntas de entrevista técnica em inglês + mapeamento em projetos reais.
+- **[notas/16-Caso-Real-Local-AI-Agent-Diligence.md](notas/16-Caso-Real-Local-AI-Agent-Diligence.md)** — Implementação real de *Creation & Transparency Diligence* (`diligence.py`, 4/4 testes `pytest`) no `local-ai-agent`.
 - **[notas/00-MAPA-AI-Fluency.md](notas/00-MAPA-AI-Fluency.md)** — Mapa global (MOC) com `[[wikilinks]]` para o Graph View do Obsidian.
 
 ## Aulas Cobertas (13/13 — 100%)
