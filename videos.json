@@ -1,0 +1,125 @@
+{
+  "course": "AI Fluency: Framework and Foundations",
+  "provider": "Claude Academy (Anthropic)",
+  "total_lessons": 13,
+  "videos_count": 11,
+  "lessons": [
+    {
+      "order": 1,
+      "slug": "introduction-to-ai-fluency",
+      "title": "Introduction to AI Fluency",
+      "module": "Introduction to AI Fluency",
+      "duration_min": 15,
+      "youtube_url": "https://youtu.be/JpGtOfSgR-c",
+      "note_path": "notas/01-Introduction-to-AI-Fluency.md"
+    },
+    {
+      "order": 2,
+      "slug": "why-do-we-need-ai-fluency",
+      "title": "Why do we need AI Fluency?",
+      "module": "The AI Fluency Framework",
+      "duration_min": 7,
+      "youtube_url": "https://youtu.be/4szRHy_CT7s",
+      "note_path": "notas/02-Why-Do-We-Need-AI-Fluency.md"
+    },
+    {
+      "order": 3,
+      "slug": "the-4d-framework",
+      "title": "The 4D Framework",
+      "module": "The AI Fluency Framework",
+      "duration_min": 45,
+      "youtube_url": "https://youtu.be/W4Ua6XFfX9w",
+      "note_path": "notas/03-The-4D-Framework.md"
+    },
+    {
+      "order": 4,
+      "slug": "generative-ai-fundamentals",
+      "title": "Generative AI fundamentals",
+      "module": "Deep Dive 1: What is Generative AI?",
+      "duration_min": 6,
+      "youtube_url": "https://youtu.be/RyvXxApfHkk",
+      "note_path": "notas/04-Generative-AI-Fundamentals.md"
+    },
+    {
+      "order": 5,
+      "slug": "capabilities-and-limitations",
+      "title": "Capabilities & limitations",
+      "module": "Deep Dive 1: What is Generative AI?",
+      "duration_min": 9,
+      "youtube_url": "https://youtu.be/W5cga7xipRI",
+      "note_path": "notas/05-Capabilities-and-Limitations.md"
+    },
+    {
+      "order": 6,
+      "slug": "a-closer-look-at-delegation",
+      "title": "A closer look at Delegation",
+      "module": "Delegation",
+      "duration_min": 20,
+      "youtube_url": "https://youtu.be/EljzyfdYkrc",
+      "note_path": "notas/06-A-Closer-Look-at-Delegation.md"
+    },
+    {
+      "order": 7,
+      "slug": "project-planning-and-delegation",
+      "title": "Project planning and Delegation",
+      "module": "Delegation",
+      "duration_min": 3,
+      "youtube_url": null,
+      "note_path": "notas/07-Project-Planning-and-Delegation.md"
+    },
+    {
+      "order": 8,
+      "slug": "a-closer-look-at-description",
+      "title": "A closer look at Description",
+      "module": "Description",
+      "duration_min": 15,
+      "youtube_url": "https://youtu.be/DmgujoZ1mmk",
+      "note_path": "notas/08-A-Closer-Look-at-Description.md"
+    },
+    {
+      "order": 9,
+      "slug": "effective-prompting-techniques",
+      "title": "Effective prompting techniques",
+      "module": "Deep Dive 2: Effective prompting techniques",
+      "duration_min": 15,
+      "youtube_url": "https://youtu.be/2YCaBqP8muw",
+      "note_path": "notas/09-Effective-Prompting-Techniques.md"
+    },
+    {
+      "order": 10,
+      "slug": "a-closer-look-at-discernment",
+      "title": "A closer look at Discernment",
+      "module": "Discernment",
+      "duration_min": 20,
+      "youtube_url": "https://youtu.be/Y0KidGr9Z2Y",
+      "note_path": "notas/10-A-Closer-Look-at-Discernment.md"
+    },
+    {
+      "order": 11,
+      "slug": "the-description-discernment-loop",
+      "title": "The Description-Discernment loop",
+      "module": "The Description-Discernment loop",
+      "duration_min": 10,
+      "youtube_url": null,
+      "note_path": "notas/11-The-Description-Discernment-Loop.md"
+    },
+    {
+      "order": 12,
+      "slug": "a-closer-look-at-diligence",
+      "title": "A closer look at Diligence",
+      "module": "Diligence",
+      "duration_min": 20,
+      "youtube_url": "https://youtu.be/QbLf2zb3oPc",
+      "note_path": "notas/12-A-Closer-Look-at-Diligence.md"
+    },
+    {
+      "order": 13,
+      "slug": "conclusion",
+      "title": "Conclusion",
+      "module": "Conclusion & badge",
+      "duration_min": 30,
+      "youtube_url": "https://youtu.be/ytEN_iAk09c",
+      "note_path": "notas/13-Conclusion.md"
+    }
+  ]
+}
